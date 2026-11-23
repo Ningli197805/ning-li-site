@@ -48,6 +48,14 @@ main > .hero--statement > .wrap { height: auto; display: block; }
 .optimisation-list li { color: var(--ink); font-size: 16px; line-height: 1.55; }
 .optimisation-list strong { font-weight: 500; }
 .section-next { margin: var(--s-7) 0 0; }
+.ai-feature { height: auto !important; min-height: 0 !important; padding-bottom: var(--s-7); }
+main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(36px, 5vw, 80px); align-items: center; }
+.ai-feature__copy h2 { margin-top: var(--s-3); max-width: 12ch; }
+.ai-feature__copy p { margin-top: var(--s-4); max-width: 58ch; color: var(--muted); }
+.ai-feature__tag { color: var(--accent); font-size: var(--t-label); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.ai-feature__cta { margin-top: var(--s-5); }
+.ai-feature__media { margin: 0; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: #050605; }
+.ai-feature__media img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 #optimised-videos .section-head { margin-bottom: var(--s-5); }
 .method-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-6); margin: 0; padding: 0; list-style: none; }
 .method-grid--single { grid-template-columns: 1fr; gap: var(--s-4); }
@@ -58,6 +66,8 @@ main > .hero--statement > .wrap { height: auto; display: block; }
 .method-photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(520px, var(--ly-fit)); }
 .method-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 1023px) {
+  main > section.ai-feature > .wrap.ai-feature__grid { grid-template-columns: 1fr; }
+  .ai-feature__copy h2 { max-width: none; }
   .video-grid { grid-template-columns: 1fr; }
   .method-photo { height: auto; aspect-ratio: 16 / 9; margin-top: var(--s-7); }
 }
@@ -114,6 +124,21 @@ main > .hero--statement > .wrap { height: auto; display: block; }
         <p class="hero__lead">我将个人学习AI的过程记录下来，希望在成长的道路上与你共同进步！</p>
       </div>
     </div></div>
+  </section>
+
+  <section class="section ai-feature" id="ai-resume-screening" aria-labelledby="ai-resume-screening-h">
+    <div class="wrap ai-feature__grid">
+      <div class="ai-feature__copy">
+        <span class="ai-feature__tag">AI and HR Practice / Featured case</span>
+        <h2 id="ai-resume-screening-h">AI 简历初筛与候选人评估</h2>
+        <p>将一份 PDF 简历转化为结构化候选人档案，包括候选人摘要、岗位匹配分数、评分理由、定制面试问题，以及用于横向比较的共享看板。项目重点不是让 AI 代替招聘判断，而是减少重复性初筛工作、统一首轮评估标准，并让每个结论都能回到原文证据。</p>
+        <p>我负责从候选人上传、信息提取、岗位评分到人工复核的端到端原型设计与实现。下方页面收录了三个方案视频，以及一个由 Grok 根据提示词生成的演示视频。</p>
+        <p class="ai-feature__cta"><a class="btn btn--primary" href="ai-resume-screening/index.html">阅读全文<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
+      </div>
+      <figure class="ai-feature__media">
+        <img src="../assets/videos/ai-resume-screening/decision-record.png" width="1600" height="900" alt="From resume to reviewable decision — AI candidate evaluation concept" loading="lazy" decoding="async">
+      </figure>
+    </div>
   </section>
 
   <section class="section" id="model-comparison" aria-labelledby="model-comparison-h">
