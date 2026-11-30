@@ -254,48 +254,13 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
 }
 [data-m-loop].is-m-off *, [data-m-loop].is-m-paused * { animation-play-state: paused !important; }
 
-/* ---------------------------------------------------------------- the hero's entrance */
-/* Once on load the hero enters (motion.js enter(), motion.md): the h1 line by line out of word masks,
-   then its lead, each button and its facts 60ms apart, the picture settling; about 1.1 s.
-   Markup: data-enter on the hero <section> and the one head line that sets html.m-enter before the
-   first paint (with its 700ms safety mark, m-enter-done). Only the words wait, and only in that window
-   until motion.js takes over (.is-entering): no script, reduced motion, print and data-motion="off"
-   show the hero as written; a script later than the mark finds the words fading in here.
-   The pictures (a photograph, a window, the collage) are never hidden, so nothing blinks or flashes
-   the hero's ground: a photograph waits at 1.05 and a window or collage at .98, by the scale property
-   (it composes with any transform of their own), and they settle by transition as soon as the
-   entrance starts or the mark passes. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entering, .is-entered)
-    :is(h1, h1 ~ *, :has(> h1) ~ *, :has(~ h1)):not([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage,
-         :has([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage)) { opacity: 0; }
-  /* the mark passed before motion.js arrived: the words fade in instead of appearing at once */
-  html.m-enter.m-enter-done:not([data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entering, .is-entered)
-    :is(h1, h1 ~ *, :has(> h1) ~ *, :has(~ h1)) { transition: opacity 400ms var(--m-ease); }
-  /* the settle: a photograph from 1.05 inside its frame (the hero clips one of its own), anything else from .98 */
-  html.m-enter:not([data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-still)
-    :is(:is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage):is(img, picture, video),
-        :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage) > :is(img, picture, video, .frame__img)) {
-    transition: scale 1100ms var(--m-ease-enter), clip-path 1100ms var(--m-ease-enter);
-  }
-  /* the clip's resting value, kept below the waiting rule's weight so that one wins while it applies */
-  .hero[data-enter] :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage):is(img, picture, video) { clip-path: inset(0); }
-  html.m-enter:not([data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-still)
-    :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage):not(img, picture, video, :has(> :is(img, picture, video, .frame__img))) {
-    transition: scale 900ms var(--m-ease-enter);
-  }
-  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entering, .is-entered)
-    :is(:is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage):is(img, picture, video),
-        :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage) > :is(img, picture, video, .frame__img)) { scale: 1.05; }
-  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entering, .is-entered)
-    :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage):is(img, picture, video) { clip-path: inset(2.381%); }   /* a picture that is itself the media (a band under the header, a full-bleed layer) has no frame: its own clip keeps it inside its box while larger, (1 - 1/1.05) / 2 */
-  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entering, .is-entered)
-    :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage):not(img, picture, video, :has(> :is(img, picture, video, .frame__img))) { scale: .98; }
-  html.m-enter:not([data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entered) { overflow: clip; }
+/* ---------------------------------------------------------------- the hero's first paint */
+/* Hero copy is never masked or hidden. The title, lead, actions and facts are readable on the
+   first frame; data-enter is retained only as a neutral marker for the shared motion layer. */
+.hero[data-enter] :is(h1, .hero__lead, .btn-row, .hero__facts) {
+  opacity: 1;
+  visibility: visible;
 }
-/* while it runs: each word of the h1 in its own mask (the masks go when the h1 gets its own nodes back) */
-.hero[data-enter] .m-w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
-.hero[data-enter] .m-w__in { display: inline-block; }
 
 /* ---------------------------------------------------------------- reduced motion */
 @media (prefers-reduced-motion: reduce) {

@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="马拉松跑者厉宁：八大满贯与近 50 场全马">
 <meta property="og:description" content="我没看过深圳的夜景，却跑遍了世界八大马拉松。">
-<meta property="og:image" content="share-marathon.jpg">
+<meta property="og:image" content="https://ning-li.com/marathon/share-marathon.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#eeeeeb">
@@ -93,30 +93,41 @@
   #contact { --padt: 88px; }
 }
 </style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="../assets/moments/moments.js">
 <link rel="modulepreload" href="../assets/moments/lib.js">
 <link rel="modulepreload" href="../assets/moments/word-highlight/moment.js">
+<link rel="stylesheet" href="/assets/site/site.css">
+<meta name="color-scheme" content="light only">
+<link rel="canonical" href="https://ning-li.com/marathon/">
+<link rel="alternate" hreflang="zh-Hans" href="https://ning-li.com/marathon/">
+<link rel="alternate" hreflang="en" href="https://ning-li.com/en/marathon/">
+<link rel="alternate" hreflang="x-default" href="https://ning-li.com/marathon/">
+<meta property="og:url" content="https://ning-li.com/marathon/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_GB">
 </head>
 <body>
 <!-- type: service
      deal: full-bleed sport hero, palette steel-orange, nav centre, footer dark, close type,
      rhythm surface-pairs, buttons solid, mark dots
      moments: word-highlight in #rhythm -->
-<header class="nav nav--centre">
+<header class="nav site-nav">
   <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">跳到正文 Skip to content</a>
-    <a class="nav__logo" href="../index.html"><span class="mark" data-mark="dots" aria-hidden="true"></span>厉宁</a>
+    <a class="skip-link" href="#top">跳到正文</a>
+    <a class="nav__logo" href="/"><span class="mark" data-mark="arc" aria-hidden="true"></span>厉宁</a>
     <nav class="nav__links" aria-label="主导航">
-      <div class="nav__item"><a class="nav__link" href="../index.html#journey">职业</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html" aria-current="page">马拉松</a></div>
-      <div class="nav__item"><a class="nav__link" href="../index.html#profile">关于</a></div>
+      <div class="nav__item"><a class="nav__link" href="/about/">关于</a></div>
+      <div class="nav__item"><a class="nav__link" href="/career/clients/">客户案例</a></div>
+      <div class="nav__item"><a class="nav__link" href="/practices/">领先实践</a></div>
+      <div class="nav__item"><a class="nav__link" href="/marathon/" aria-current="page">马拉松</a></div>
+      <div class="nav__item"><a class="nav__link" href="/father/">我的父亲</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="nav__link" href="../en/marathon/index.html" lang="en" hreflang="en">EN</a>
-      <a class="btn btn--primary" href="https://ning-li.com/about/#contact">联系厉宁</a>
+      <a class="nav__lang" href="/en/marathon/" lang="en" hreflang="en">EN</a>
+      <a class="btn btn--primary" href="/about/#contact">联系厉宁</a>
     </div>
+    <a class="nav__quick-lang" href="/en/marathon/" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="打开菜单">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
@@ -126,12 +137,12 @@
 <main id="top">
   <section class="sport-hero" data-enter aria-labelledby="hero-h">
     <picture class="sport-hero__media layer" aria-hidden="true">
-      <img src="../assets/photos/marathon/cape-town-marathon-1400.jpg" width="1400" height="934" alt="" fetchpriority="high" data-source="client" data-subject="Cape Town Marathon">
+      <img src="../assets/photos/marathon/cape-town-marathon-1400.jpg" width="1400" height="870" alt="" fetchpriority="high" data-source="user-provided" data-subject="Cape Town Marathon">
     </picture>
     <div class="wrap"><div class="hero-text">
       <div class="sport-hero__inner">
-        <p class="sport-hero__eyebrow">开普敦 · 2026.05 · 第八颗大满贯之星</p>
-        <h1 id="hero-h">十年马拉松<br>从两公里到八大满贯</h1>
+        <p class="sport-hero__eyebrow">开普敦 · 2026.05 · 第八颗世界马拉松大满贯之星</p>
+        <h1 id="hero-h">十年马拉松<br><span>从两公里</span><br class="mobile-line-break"><span>到八大满贯</span></h1>
         <p class="sport-hero__lead">从 2016 年的两公里，到首尔 3:05:30，再到八大满贯。</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="records.html">查看赛事清单<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
@@ -235,7 +246,7 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-5">
-          <a class="nav__logo" href="../index.html"><span class="mark" data-mark="dots" aria-hidden="true"></span>厉宁 Ning Li</a>
+          <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>厉宁 Ning Li</a>
           <p class="footer__lede">八大满贯、两轮六大满贯、近 50 场全马。</p>
         </div>
         <div class="span-3 start-7 footer__col">
@@ -249,7 +260,7 @@
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 厉宁</span>
-        <a class="credits" href="../credits.html">照片来源与许可证</a>
+        <a class="credits" href="/credits.html">照片来源与许可证</a>
       </div>
     </div>
   </div>
@@ -258,5 +269,6 @@
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
+<script type="module" src="/assets/site/site.js"></script>
 </body>
 </html>

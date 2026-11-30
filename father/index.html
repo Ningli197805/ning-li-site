@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="我的父亲，画家厉家恩">
 <meta property="og:description" content="从江南园林到昆曲人物，厉家恩用油画材料与油画刀描绘中国传统文化精神。">
-<meta property="og:image" content="../assets/photos/father/garden-singer-1920.jpg">
+<meta property="og:image" content="https://ning-li.com/assets/photos/father/garden-singer-1920.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#efe9e0">
@@ -117,33 +117,41 @@ main > section.art-section > .wrap { display: grid !important; grid-template-col
   .statement .wrap { justify-content: flex-start; }
 }
 </style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="../assets/moments/moments.js">
 <link rel="modulepreload" href="../assets/moments/lib.js">
 <link rel="modulepreload" href="../assets/moments/picture-develops/moment.js">
 <link rel="modulepreload" href="../assets/moments/word-highlight/moment.js">
+<link rel="stylesheet" href="/assets/site/site.css">
+<meta name="color-scheme" content="light only">
+<link rel="canonical" href="https://ning-li.com/father/">
+<link rel="alternate" hreflang="zh-Hans" href="https://ning-li.com/father/">
+<link rel="alternate" hreflang="en" href="https://ning-li.com/en/father/">
+<link rel="alternate" hreflang="x-default" href="https://ning-li.com/father/">
+<meta property="og:url" content="https://ning-li.com/father/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_GB">
 </head>
 <body>
 <!-- type: service
      deal: photo hero, palette clay-pine, nav centre, footer columns, close type (re-dealt for no unused work), rhythm surface-pairs, buttons solid (re-dealt so the nav label stays centred), mark arc (re-dealt for the Chinese site)
      moments: picture-develops in #biography; word-highlight in #statement -->
-<header class="nav nav--centre">
+<header class="nav site-nav">
   <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">跳到正文 Skip to content</a>
-    <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>厉宁</a>
+    <a class="skip-link" href="#top">跳到正文</a>
+    <a class="nav__logo" href="/"><span class="mark" data-mark="arc" aria-hidden="true"></span>厉宁</a>
     <nav class="nav__links" aria-label="主导航">
-      <div class="nav__item"><a class="nav__link" href="../about/">关于</a></div>
-      <div class="nav__item"><a class="nav__link" href="../index.html#work">工作现场</a></div>
-      <div class="nav__item"><a class="nav__link" href="../career/clients/">客户案例</a></div>
-      <div class="nav__item"><a class="nav__link" href="../marathon/index.html">马拉松</a></div>
-      <div class="nav__item"><a class="nav__link" href="../practices/index.html">领先实践</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html" aria-current="page">我的父亲</a></div>
+      <div class="nav__item"><a class="nav__link" href="/about/">关于</a></div>
+      <div class="nav__item"><a class="nav__link" href="/career/clients/">客户案例</a></div>
+      <div class="nav__item"><a class="nav__link" href="/practices/">领先实践</a></div>
+      <div class="nav__item"><a class="nav__link" href="/marathon/">马拉松</a></div>
+      <div class="nav__item"><a class="nav__link" href="/father/" aria-current="page">我的父亲</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="nav__link" href="../en/father/index.html" lang="en" hreflang="en">EN</a>
-      <a class="btn btn--primary" href="https://ning-li.com/about/#contact">联系厉宁</a>
+      <a class="nav__lang" href="/en/father/" lang="en" hreflang="en">EN</a>
+      <a class="btn btn--primary" href="/about/#contact">联系厉宁</a>
     </div>
+    <a class="nav__quick-lang" href="/en/father/" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="打开菜单">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
@@ -152,12 +160,16 @@ main > section.art-section > .wrap { display: grid !important; grid-template-col
 
 <main id="top">
   <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
-    <img class="hero__bg"
-         src="../assets/photos/father/garden-singer-1920.jpg"
-         sizes="100vw" width="1920" height="1415"
-         alt="厉家恩创作的戏曲人物与春日园林油画"
-         style="--ly-pos: 63% 43%; --ly-pos-phone: 72% 42%" fetchpriority="high"
-         data-source="user-provided" data-subject="Li Jia'en painting">
+    <a class="hero__bg hero-art-link" href="../assets/photos/father/garden-singer-1920.jpg"
+       data-lightbox-link data-lightbox-title="春日园林中的戏曲人物"
+       data-lightbox-meta="原作说明未提供标题与年代"
+       style="--ly-pos: 63% 43%; --ly-pos-phone: 72% 42%"
+       aria-label="在大图查看器中打开春日园林戏曲人物油画">
+      <img src="../assets/photos/father/garden-singer-1920.jpg"
+           sizes="100vw" width="1920" height="1415"
+           alt="厉家恩创作的戏曲人物与春日园林油画"
+           fetchpriority="high" data-source="user-provided" data-subject="Li Jia'en painting">
+    </a>
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <span class="seal" aria-hidden="true">厉</span>
@@ -187,7 +199,8 @@ main > section.art-section > .wrap { display: grid !important; grid-template-col
       </div>
           <a class="art-frame bio-art art-stage m-zoom" href="../assets/photos/father/red-robe-1400.jpg"
              data-moment="picture-develops" data-moment-opts='{"look":"film","duration":1600}'
-             target="_blank" rel="noopener"
+             data-lightbox-link data-lightbox-title="红衣戏曲人物"
+             data-lightbox-meta="原作说明未提供标题与年代"
              aria-label="打开这幅戏曲人物油画的大图">
             <img src="../assets/photos/father/red-robe-1400.jpg"
                  width="1161" height="1400" alt="厉家恩创作的红衣戏曲人物油画" decoding="async"
@@ -212,7 +225,9 @@ main > section.art-section > .wrap { display: grid !important; grid-template-col
         </div>
       </div>
         <a class="art-frame trait-one-art art-stage m-zoom" href="../assets/photos/father/fan-and-bridge-1400.jpg"
-           target="_blank" rel="noopener" aria-label="打开戏曲人物与园林油画的大图">
+           data-lightbox-link data-lightbox-title="戏曲人物与园林"
+           data-lightbox-meta="原作说明未提供标题与年代"
+           aria-label="打开戏曲人物与园林油画的大图">
           <img src="../assets/photos/father/fan-and-bridge-1400.jpg"
                width="1400" height="1025"
                alt="厉家恩创作的白衣戏曲人物、折扇与园林景致油画" decoding="async"
@@ -238,7 +253,9 @@ main > section.art-section > .wrap { display: grid !important; grid-template-col
         </div>
       </div>
         <a class="art-frame trait-two-art art-stage m-zoom" href="../assets/photos/father/flute-1400.jpg"
-           target="_blank" rel="noopener" aria-label="打开持笛戏曲人物油画的大图">
+           data-lightbox-link data-lightbox-title="持笛戏曲人物"
+           data-lightbox-meta="原作说明未提供标题与年代"
+           aria-label="打开持笛戏曲人物油画的大图">
           <img src="../assets/photos/father/flute-1400.jpg"
                width="1217" height="1400" alt="厉家恩创作的持笛戏曲人物油画" decoding="async"
                data-source="user-provided" data-subject="Li Jia'en painting">
@@ -263,7 +280,9 @@ main > section.art-section > .wrap { display: grid !important; grid-template-col
         </div>
       </div>
         <a class="art-frame trait-third-art art-stage m-zoom" href="../assets/photos/father/narcissus-1600.jpg"
-           target="_blank" rel="noopener" aria-label="打开《水仙》油画的大图">
+           data-lightbox-link data-lightbox-title="《水仙》"
+           data-lightbox-meta="布面油画 · 76 × 61 cm"
+           aria-label="打开《水仙》油画的大图">
           <img src="../assets/photos/father/narcissus-1600.jpg"
                width="1262" height="1600" alt="厉家恩的布面油画《水仙》，画中戏曲女子身旁是一盆水仙" decoding="async"
                data-source="user-provided" data-subject="Li Jia'en painting">
@@ -287,7 +306,9 @@ main > section.art-section > .wrap { display: grid !important; grid-template-col
       </div>
       <div class="grid grid--top works-grid">
         <a class="work-card m-zoom span-6" href="../assets/photos/father/yellow-fan-1084.jpg"
-           target="_blank" rel="noopener" aria-label="打开黄扇戏曲人物油画的大图">
+           data-lightbox-link data-lightbox-title="黄扇戏曲人物"
+           data-lightbox-meta="原作说明未提供标题与年代"
+           aria-label="打开黄扇戏曲人物油画的大图">
           <span class="art-frame work-frame">
             <img src="../assets/photos/father/yellow-fan-1084.jpg" width="779" height="1084"
                  alt="厉家恩创作的黄扇戏曲人物油画" decoding="async"
@@ -295,7 +316,9 @@ main > section.art-section > .wrap { display: grid !important; grid-template-col
           </span>
         </a>
         <a class="work-card m-zoom span-6" href="../assets/photos/father/two-roles-1400.jpg"
-           target="_blank" rel="noopener" aria-label="打开双人戏曲油画的大图">
+           data-lightbox-link data-lightbox-title="双人戏曲人物"
+           data-lightbox-meta="原作说明未提供标题与年代"
+           aria-label="打开双人戏曲油画的大图">
           <span class="art-frame work-frame">
             <img src="../assets/photos/father/two-roles-1400.jpg"
                  width="1206" height="1400" alt="厉家恩创作的一文一武两位戏曲人物油画" decoding="async"
@@ -345,5 +368,6 @@ main > section.art-section > .wrap { display: grid !important; grid-template-col
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
+<script type="module" src="/assets/site/site.js"></script>
 </body>
 </html>
