@@ -62,6 +62,9 @@ main > section.case-summary > .wrap.case-summary__grid { display: grid; grid-tem
 .gallery-card { margin: 0; min-width: 0; }
 .gallery-card:last-child { grid-column: 1 / -1; }
 .gallery-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: var(--r-md); background: #f5f5f1; }
+.gallery-card__link { display: block; border-radius: var(--r-md); cursor: zoom-in; }
+.gallery-card__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.gallery-card__link:hover img { border-color: var(--line-strong); }
 .gallery-card h3 { margin: var(--s-4) 0 var(--s-2); font-size: var(--t-card); font-weight: 500; }
 .gallery-card p { margin: 0; color: var(--muted); max-width: 68ch; }
 .case-note { padding: 56px 0 80px; border-top: 1px solid var(--line); }
@@ -215,17 +218,23 @@ main > section.case-summary > .wrap.case-summary__grid { display: grid; grid-tem
       </div>
       <div class="gallery-grid">
         <figure class="gallery-card">
-          <img src="../../assets/videos/talent-station/screens/executive-briefing.jpg" width="1600" height="900" alt="Talent Station 高管简报页：全所规模、净流动、离职达标进度与组织、区域、职级分布" loading="lazy" decoding="async">
+          <a class="gallery-card__link" href="../../assets/videos/talent-station/screens/executive-briefing.jpg" data-lightbox-link data-lightbox-title="高管简报" data-lightbox-meta="Talent Station 演示截图 · 模拟数据" aria-label="放大查看 Talent Station 高管简报界面截图">
+            <img src="../../assets/videos/talent-station/screens/executive-briefing.jpg" width="1600" height="900" alt="Talent Station 高管简报页：全所规模、净流动、离职达标进度与组织、区域、职级分布" loading="lazy" decoding="async">
+          </a>
           <h3>高管简报</h3>
           <p>全所规模、净流动与离职达标进度在一屏内汇总，核心异动置顶提示。</p>
         </figure>
         <figure class="gallery-card">
-          <img src="../../assets/videos/talent-station/screens/people-overview-map.jpg" width="1600" height="900" alt="Talent Station 人员总览页：组织、区域、职级、城市分布与中国地图气泡联动" loading="lazy" decoding="async">
+          <a class="gallery-card__link" href="../../assets/videos/talent-station/screens/people-overview-map.jpg" data-lightbox-link data-lightbox-title="人员总览与中国地图" data-lightbox-meta="Talent Station 演示截图 · 模拟数据" aria-label="放大查看 Talent Station 人员总览与中国地图界面截图">
+            <img src="../../assets/videos/talent-station/screens/people-overview-map.jpg" width="1600" height="900" alt="Talent Station 人员总览页：组织、区域、职级、城市分布与中国地图气泡联动" loading="lazy" decoding="async">
+          </a>
           <h3>人员总览与中国地图</h3>
           <p>全局维度筛选、业务线下钻、二十一城分布与地图气泡同步联动。</p>
         </figure>
         <figure class="gallery-card">
-          <img src="../../assets/videos/talent-station/screens/cross-analysis-heatmap.jpg" width="1600" height="900" alt="Talent Station 交叉分析页：编制堆叠图与业务线乘职级离职热力图" loading="lazy" decoding="async">
+          <a class="gallery-card__link" href="../../assets/videos/talent-station/screens/cross-analysis-heatmap.jpg" data-lightbox-link data-lightbox-title="多维拆解与交叉热力" data-lightbox-meta="Talent Station 演示截图 · 模拟数据" aria-label="放大查看 Talent Station 多维拆解与交叉热力界面截图">
+            <img src="../../assets/videos/talent-station/screens/cross-analysis-heatmap.jpg" width="1600" height="900" alt="Talent Station 交叉分析页：编制堆叠图与业务线乘职级离职热力图" loading="lazy" decoding="async">
+          </a>
           <h3>多维拆解与交叉热力</h3>
           <p>编制堆叠图与“业务线乘职级”离职热力图同屏呈现，用于定位风险单元。</p>
         </figure>

@@ -62,6 +62,9 @@ main > section.case-summary > .wrap.case-summary__grid { display: grid; grid-tem
 .gallery-card { margin: 0; min-width: 0; }
 .gallery-card:last-child { grid-column: 1 / -1; }
 .gallery-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: var(--r-md); background: #f5f5f1; }
+.gallery-card__link { display: block; border-radius: var(--r-md); cursor: zoom-in; }
+.gallery-card__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.gallery-card__link:hover img { border-color: var(--line-strong); }
 .gallery-card h3 { margin: var(--s-4) 0 var(--s-2); font-size: var(--t-card); font-weight: 500; }
 .gallery-card p { margin: 0; color: var(--muted); max-width: 68ch; }
 .case-note { padding: 56px 0 80px; border-top: 1px solid var(--line); }
@@ -215,17 +218,23 @@ main > section.case-summary > .wrap.case-summary__grid { display: grid; grid-tem
       </div>
       <div class="gallery-grid">
         <figure class="gallery-card">
-          <img src="../../../assets/videos/talent-station/screens/executive-briefing.jpg" width="1600" height="900" alt="Talent Station Executive Briefing: firm scale, net flow, progress against attrition targets, and breakdowns by organisation, region and grade" loading="lazy" decoding="async">
+          <a class="gallery-card__link" href="../../../assets/videos/talent-station/screens/executive-briefing.jpg" data-lightbox-link data-lightbox-title="Executive Briefing" data-lightbox-meta="Talent Station demo screenshot · Simulated data" aria-label="Open the Talent Station Executive Briefing screenshot in the image viewer">
+            <img src="../../../assets/videos/talent-station/screens/executive-briefing.jpg" width="1600" height="900" alt="Talent Station Executive Briefing: firm scale, net flow, progress against attrition targets, and breakdowns by organisation, region and grade" loading="lazy" decoding="async">
+          </a>
           <h3>Executive Briefing</h3>
           <p>Firm scale, net workforce movements and progress against attrition targets appear on one screen, with key movements pinned to the top as alerts.</p>
         </figure>
         <figure class="gallery-card">
-          <img src="../../../assets/videos/talent-station/screens/people-overview-map.jpg" width="1600" height="900" alt="Talent Station People Overview: organisation, region, grade and city distributions linked to bubbles on the China map" loading="lazy" decoding="async">
+          <a class="gallery-card__link" href="../../../assets/videos/talent-station/screens/people-overview-map.jpg" data-lightbox-link data-lightbox-title="People Overview and the China map" data-lightbox-meta="Talent Station demo screenshot · Simulated data" aria-label="Open the Talent Station People Overview and China map screenshot in the image viewer">
+            <img src="../../../assets/videos/talent-station/screens/people-overview-map.jpg" width="1600" height="900" alt="Talent Station People Overview: organisation, region, grade and city distributions linked to bubbles on the China map" loading="lazy" decoding="async">
+          </a>
           <h3>People Overview and the China map</h3>
           <p>Filter by global dimensions, drill into business lines and see the 21-city distribution sync with the map bubbles.</p>
         </figure>
         <figure class="gallery-card">
-          <img src="../../../assets/videos/talent-station/screens/cross-analysis-heatmap.jpg" width="1600" height="900" alt="Talent Station cross analysis: stacked headcount chart and business-line by grade attrition heatmap" loading="lazy" decoding="async">
+          <a class="gallery-card__link" href="../../../assets/videos/talent-station/screens/cross-analysis-heatmap.jpg" data-lightbox-link data-lightbox-title="Multi-dimensional breakdown and attrition heatmap" data-lightbox-meta="Talent Station demo screenshot · Simulated data" aria-label="Open the Talent Station multi-dimensional breakdown and attrition heatmap screenshot in the image viewer">
+            <img src="../../../assets/videos/talent-station/screens/cross-analysis-heatmap.jpg" width="1600" height="900" alt="Talent Station cross analysis: stacked headcount chart and business-line by grade attrition heatmap" loading="lazy" decoding="async">
+          </a>
           <h3>Multi-dimensional breakdown and attrition heatmap</h3>
           <p>Stacked headcount charts and a “business line × grade” attrition heatmap appear together to help identify risk units.</p>
         </figure>
