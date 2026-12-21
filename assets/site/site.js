@@ -313,9 +313,72 @@ function videoPolicy() {
   });
 }
 
+async function copyText(value) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(value);
+      return;
+    } catch (error) {
+      console.warn('site.js: clipboard', error);
+    }
+  }
+  const field = document.createElement('textarea');
+  field.value = value;
+  field.setAttribute('readonly', '');
+  field.style.position = 'fixed';
+  field.style.left = '-9999px';
+  document.body.append(field);
+  field.select();
+  const copied = document.execCommand('copy');
+  field.remove();
+  if (!copied) throw new Error('copy failed');
+}
+
+function contactActions() {
+  const copied = isEnglish ? 'Copied' : '已复制';
+  document.querySelectorAll('[data-copy]').forEach(button => {
+    const original = button.textContent;
+    button.addEventListener('click', async () => {
+      try {
+        await copyText(button.dataset.copy);
+        button.textContent = copied;
+        window.setTimeout(() => { button.textContent = original; }, 1600);
+      } catch (error) {
+        console.warn('site.js: copy', error);
+        button.textContent = isEnglish ? 'Copy manually' : '请手动复制';
+        window.setTimeout(() => { button.textContent = original; }, 1600);
+      }
+    });
+  });
+
+  if (document.querySelector('.contact-dock') || document.body.classList.contains('no-contact-dock')) return;
+  const dock = document.createElement('nav');
+  dock.className = 'contact-dock';
+  dock.setAttribute('aria-label', isEnglish ? 'Contact Ning Li' : '联系厉宁');
+  dock.innerHTML = isEnglish
+    ? '<a href="mailto:lining78@sina.com">Email</a><button type="button" data-copy="1602204695">Copy WeChat</button>'
+    : '<a href="mailto:lining78@sina.com">发邮件</a><button type="button" data-copy="1602204695">复制微信</button>';
+  document.body.append(dock);
+  dock.querySelectorAll('[data-copy]').forEach(button => {
+    const original = button.textContent;
+    button.addEventListener('click', async () => {
+      try {
+        await copyText(button.dataset.copy);
+        button.textContent = copied;
+        window.setTimeout(() => { button.textContent = original; }, 1600);
+      } catch (error) {
+        console.warn('site.js: copy', error);
+        button.textContent = isEnglish ? 'Copy manually' : '请手动复制';
+        window.setTimeout(() => { button.textContent = original; }, 1600);
+      }
+    });
+  });
+}
+
 ready(() => {
   videoPolicy();
   try { recordFilters(); } catch (error) { console.warn('site.js: record filters', error); }
   try { readingAids(); } catch (error) { console.warn('site.js: reading aids', error); }
   try { lightbox(); } catch (error) { console.warn('site.js: lightbox', error); }
+  try { contactActions(); } catch (error) { console.warn('site.js: contact actions', error); }
 });

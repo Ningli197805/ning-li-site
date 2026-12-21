@@ -59,7 +59,6 @@
   #contact { --padt: 64px; --padb: 48px; }
   #marathon .grid > * { grid-column: 1 / -1; }
   #work .recent-card { gap: var(--s-5); padding: var(--s-4); }
-  #work .recent-card:nth-child(2) { display: none; }
   #work .recent-card .panel { height: 200px; }
   .stat-line { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); margin: var(--s-5) 0; }
   .stat-line > div:last-child { grid-column: 1 / -1; }
@@ -97,8 +96,9 @@
       <div class="nav__item"><a class="nav__link" href="/about/">关于</a></div>
       <div class="nav__item"><a class="nav__link" href="/career/clients/">客户案例</a></div>
       <div class="nav__item"><a class="nav__link" href="/practices/">领先实践</a></div>
-      <div class="nav__item"><a class="nav__link" href="/marathon/">马拉松</a></div>
-      <div class="nav__item"><a class="nav__link" href="/father/">我的父亲</a></div>
+      <p class="nav__group">个人记录</p>
+      <div class="nav__item nav__item--personal"><a class="nav__link" href="/marathon/">马拉松</a></div>
+      <div class="nav__item nav__item--personal"><a class="nav__link" href="/father/">我的父亲</a></div>
     </nav>
     <div class="nav__actions">
       <a class="nav__lang" href="/en/" lang="en" hreflang="en">EN</a>
@@ -117,7 +117,7 @@
       <div class="hero__text span-5">
         <p class="t-label">深圳 · 人力资源总监</p>
         <h1 id="hero-h">HR 转型与 AI 落地</h1>
-        <p class="hero__lead">我帮助组织把组织设计、共享服务和 AI 变成可运行的业务流程。我在德勤中国负责 HR 共享服务与 AI 转型，这里记录工作现场、实践方法与马拉松。</p>
+        <p class="hero__lead">我帮助组织把组织设计、共享服务和 AI 变成可运行的业务流程。我在德勤中国负责 HR 共享服务与 AI 转型，这里记录工作现场与实践方法。</p>
         <div class="btn-row home-hero-actions">
           <a class="btn btn--primary" href="#work">查看实践与案例<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="/about/#contact">联系厉宁</a>
@@ -168,6 +168,13 @@
     </div>
   </section>
 
+  <section class="section statement" id="method" data-moment="word-highlight" aria-labelledby="method-h">
+    <div class="wrap">
+      <h2 id="method-h" class="t-label">工作方法</h2>
+      <p class="mo-wh__text">从真实问题开始，先看清流程与角色，再用系统和 AI 把重复工作变成可验证的服务。技术不是终点，稳定运行才是。</p>
+    </div>
+  </section>
+
   <section class="section" id="marathon" aria-labelledby="marathon-h">
     <div class="wrap grid grid--top">
       <div class="span-6">
@@ -192,12 +199,6 @@
     </div>
   </section>
 
-  <section class="section statement" id="method" data-moment="word-highlight" aria-labelledby="method-h">
-    <div class="wrap">
-      <h2 id="method-h" class="t-label">工作方法</h2>
-      <p class="mo-wh__text">从真实问题开始，先看清流程与角色，再用系统和 AI 把重复工作变成可验证的服务。技术不是终点，稳定运行才是。</p>
-    </div>
-  </section>
 </main>
 
 <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
@@ -207,13 +208,17 @@
         <h2 id="close-h">一起讨论组织与 AI</h2>
         <p>如果你也在推进组织转型、HR 共享服务或 AI 进入真实工作，欢迎联系。</p>
       </div>
-      <a class="btn btn--primary" href="https://ning-li.com/about/#contact">联系厉宁<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <div class="home-contact-actions">
+        <a class="btn btn--primary" href="mailto:lining78@sina.com">发送邮件<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <button class="btn btn--secondary contact-copy" type="button" data-copy="1602204695">复制微信</button>
+        <a class="link" href="/about/#contact">查看联系方式</a>
+      </div>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-5">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>厉宁 Ning Li</a>
-          <p class="footer__lede">人力资源、组织转型、AI 实践与马拉松。</p>
+          <p class="footer__lede">人力资源总监，关注组织转型、共享服务与 AI 落地。</p>
         </div>
         <div class="span-3 start-7 footer__col">
           <h3>浏览</h3>
@@ -221,7 +226,7 @@
         </div>
         <div class="span-3 footer__col">
           <h3>语言与联系</h3>
-          <ul><li><a href="en/" lang="en" hreflang="en">English</a></li><li><a href="mailto:lining78@sina.com">发送邮件</a></li><li><a href="#top">返回顶部</a></li></ul>
+          <ul><li><a href="en/" lang="en" hreflang="en">English</a></li><li><a href="mailto:lining78@sina.com">发送邮件</a></li><li><a href="/about/#contact">微信与联系方式</a></li><li><a href="#top">返回顶部</a></li></ul>
         </div>
       </div>
       <div class="footer__legal">
