@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Leading practice: AI and HR | Ning Li</title>
-<meta name="description" content="Ning Li compares DeepSeek and Grok on the same video script, alongside original and optimized bilingual HR Dashboard workflows.">
+<meta name="description" content="Ning Li's AI and HR practice: the resume-screening case first, then the Dashboard demonstration and working method.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Leading practice: AI and HR | Ning Li">
-<meta property="og:description" content="DeepSeek and Grok videos from one script, plus original and optimized bilingual HR Dashboard videos, the method and the review.">
-<meta property="og:image" content="https://ning-li.com/assets/videos/dashboard/operator-eye-en-full-cover.jpg">
+<meta property="og:description" content="An AI resume-screening case, followed by a reviewable HR Dashboard demonstration.">
+<meta property="og:image" content="https://ning-li.com/assets/videos/ai-resume-screening/decision-record.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#eeeeeb">
@@ -33,54 +33,44 @@
   --display-tracking-xl: -0.038em;
 }
 .video-card { margin: 0; }
-.video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-lg); background: #111; }
+.video-card video, .feature-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-lg); background: #111; }
 .video-card h3 { margin: var(--s-4) 0 var(--s-1); font-size: var(--t-card); font-weight: 500; }
-.video-card p { margin: 0; color: var(--muted); font-size: var(--t-small); }
+.video-card p, .feature-video figcaption { margin: var(--s-3) 0 0; color: var(--muted); font-size: var(--t-small); }
 main > .hero--statement { height: auto; min-height: 0; padding-bottom: var(--s-7); }
 main > .hero--statement > .wrap { height: auto; display: block; }
 .hero--statement .hero__in { display: block; height: auto; }
-.hero--statement .hero__lead { max-width: none; }
-#model-comparison { height: auto; min-height: 0; }
-.video-version { padding-top: var(--s-5); }
-.video-version h3 { margin: var(--s-2) 0 var(--s-2); font-size: var(--t-card); font-weight: 500; }
-.video-version > p { margin: 0; max-width: 62ch; }
-.optimisation-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--gutter); margin: var(--s-4) 0 0; padding: 0; list-style: none; }
-.optimisation-list li { color: var(--ink); font-size: 16px; line-height: 1.55; }
-.optimisation-list strong { font-weight: 500; }
-.section-next { margin: var(--s-7) 0 0; }
-.ai-feature { height: auto !important; min-height: 0 !important; padding-bottom: var(--s-7); }
-main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(36px, 5vw, 80px); align-items: center; }
-.ai-feature__copy h2 { margin-top: var(--s-3); max-width: 12ch; }
+.hero--statement .hero__lead { max-width: 42rem; }
+.case-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin: var(--s-6) 0 0; }
+.ai-feature .case-facts { grid-template-columns: 1fr; gap: var(--s-4); }
+.case-facts div { padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.case-facts dt { color: var(--muted); font-size: var(--t-small); }
+.case-facts dd { margin: var(--s-2) 0 0; font-size: 18px; line-height: 1.45; }
+.ai-feature, #dashboard, #method, #archive { height: auto !important; min-height: 0 !important; }
+main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(36px, 5vw, 80px); align-items: start; }
+.ai-feature__copy h2 { margin-top: var(--s-3); max-width: 16ch; }
 .ai-feature__copy p { margin-top: var(--s-4); max-width: 58ch; color: var(--muted); }
 .ai-feature__tag { color: var(--accent); font-size: var(--t-label); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
-.ai-feature__cta { margin-top: var(--s-5); }
-.ai-feature__media { margin: 0; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: #050605; }
-.ai-feature__media img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-#optimised-videos .section-head { margin-bottom: var(--s-5); }
-.method-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-6); margin: 0; padding: 0; list-style: none; }
-.method-grid--single { grid-template-columns: 1fr; gap: var(--s-4); }
+.ai-feature__cta { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: var(--s-5); }
+.feature-video { margin: 0; }
+.method-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
 .method-grid li { padding-top: var(--s-4); border-top: 1px solid var(--line); }
 .method-n { display: block; color: var(--muted); font-size: var(--t-small); margin-bottom: var(--s-3); }
 .method-grid h3 { margin: 0 0 var(--s-2); font-size: var(--t-card); font-weight: 500; }
 .method-grid p { margin: 0; }
-.method-photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(520px, var(--ly-fit)); }
-.method-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.practice-archive { margin-top: var(--s-6); border-top: 1px solid var(--line); }
+.practice-archive summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; cursor: pointer; font-weight: 600; }
+.practice-archive summary::after { content: "+"; flex: none; color: var(--muted); font-weight: 400; }
+.practice-archive[open] summary::after { content: "–"; }
+.practice-archive .grid { margin-top: var(--s-5); }
+.archive-note { margin: var(--s-4) 0 0; color: var(--muted); max-width: 62ch; }
 @media (max-width: 1023px) {
   main > section.ai-feature > .wrap.ai-feature__grid { grid-template-columns: 1fr; }
   .ai-feature__copy h2 { max-width: none; }
-  .video-grid { grid-template-columns: 1fr; }
-  .method-photo { height: auto; aspect-ratio: 16 / 9; margin-top: var(--s-7); }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
-  #optimised-videos { --h: 2; }
-  .video-card p { display: none; }
+  .case-facts { grid-template-columns: 1fr; }
+  .ai-feature .feature-video { margin-top: var(--s-6); }
 }
 @media (max-width: 639px) {
-  .hero--statement .hero__facts { display: grid; }
-  .method-grid { grid-template-columns: 1fr; }
-  .optimisation-list { grid-template-columns: 1fr; }
   .video-card p { display: none; }
-  .section-next { margin-top: var(--s-5); }
 }
 </style>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -130,7 +120,7 @@ main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-templat
     <div class="wrap"><div class="hero-text hero__in">
       <div>
         <h1 id="hero-h">AI and HR practice</h1>
-        <p class="hero__lead">I record my journey of learning AI, hoping to grow and make progress together with you!</p>
+        <p class="hero__lead">This page starts with work that can be demonstrated: the problem, what I built, and how the result can be checked. Videos and production notes follow.</p>
       </div>
     </div></div>
   </section>
@@ -138,163 +128,152 @@ main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-templat
   <section class="section ai-feature" id="ai-resume-screening" aria-labelledby="ai-resume-screening-h">
     <div class="wrap ai-feature__grid">
       <div class="ai-feature__copy">
-        <span class="ai-feature__tag">AI AND HR PRACTICE / FEATURED CASE</span>
-        <h2 id="ai-resume-screening-h">AI Resume Screening &amp; Candidate Evaluation</h2>
-        <p>This workflow turns a single PDF resume into a structured candidate record: a profile, role-match score, rationale, tailored interview questions, and a shared tracker for comparison. It is designed to reduce repetitive screening work, improve consistency in the first review, and keep every conclusion traceable to the resume evidence.</p>
-        <p>I designed and built the prototype end to end, from candidate intake and information extraction to scoring and human review. The case page includes three concept videos and one additional demo generated by Grok from a prompt.</p>
-        <p class="ai-feature__cta"><a class="btn btn--primary" href="ai-resume-screening/index.html">Read the full story<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
+        <span class="ai-feature__tag">Featured case</span>
+        <h2 id="ai-resume-screening-h">AI resume screening and candidate review</h2>
+        <p>First-round screening is repetitive, inconsistent, and hard to trace back to the resume. This prototype turns one PDF into a candidate record that a person can review.</p>
+        <dl class="case-facts">
+          <div><dt>Problem</dt><dd>Early screening takes time, and judgements are hard to compare.</dd></div>
+          <div><dt>Approach</dt><dd>Extract the record, give a match rationale and interview questions, then leave the decision to a person.</dd></div>
+          <div><dt>Result</dt><dd>Every conclusion can be checked against the source. The demonstration uses synthetic data.</dd></div>
+        </dl>
+        <p class="ai-feature__cta">
+          <a class="btn btn--primary" href="ai-resume-screening/index.html">Read the full case<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </p>
       </div>
-      <figure class="ai-feature__media">
-        <img src="../../assets/videos/ai-resume-screening/decision-record.png" width="1600" height="900" alt="From resume to reviewable decision — AI candidate evaluation concept" loading="lazy" decoding="async">
+      <figure class="feature-video">
+        <video controls preload="none" playsinline poster="../../assets/videos/ai-resume-screening/option-a-poster.png" aria-label="AI resume screening demonstration">
+          <source src="../../assets/videos/ai-resume-screening/option-a-decision-record.mp4" type="video/mp4">
+          Your browser cannot play HTML5 video. <a href="../../assets/videos/ai-resume-screening/option-a-decision-record.mp4">Download the demonstration</a>.
+        </video>
+        <figcaption>Main demonstration: from the source resume to the candidate record, score and human review. About 60 seconds.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section" id="model-comparison" aria-labelledby="model-comparison-h">
+  <section class="section" id="dashboard" aria-labelledby="dashboard-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="model-comparison-h">One script, two models</h2>
-        <p>The same script was produced with DeepSeek and Grok to compare how each model presents the video task and what it costs to generate.</p>
+        <h2 id="dashboard-h">Dashboard demonstration</h2>
+        <p>The second practice turns HR cost, headcount and productivity into a walkthrough that can be checked step by step. The interface uses synthetic data.</p>
       </div>
-      <div class="grid">
-        <figure class="video-card span-6">
-          <video controls preload="none" playsinline poster="../../assets/videos/model-comparison/deepseek-model-poster.jpg" aria-label="Video generated with the DeepSeek model">
-            <source src="../../assets/videos/model-comparison/deepseek-model.mp4" type="video/mp4">
-            Your browser cannot play HTML5 video. <a href="../../assets/videos/model-comparison/deepseek-model.mp4">Download the DeepSeek model video</a>.
-          </video>
-          <h3>DeepSeek model</h3>
-          <p>Generation cost: approximately RMB 1.3.</p>
-        </figure>
-        <figure class="video-card span-6">
-          <video controls preload="none" playsinline poster="../../assets/videos/model-comparison/grok-model-poster.jpg" aria-label="Video generated with the Grok model">
-            <source src="../../assets/videos/model-comparison/grok-model.mp4" type="video/mp4">
-            Your browser cannot play HTML5 video. <a href="../../assets/videos/model-comparison/grok-model.mp4">Download the Grok model video</a>.
-          </video>
-          <h3>Grok model</h3>
-          <p>Generation cost: RMB 4.6.</p>
-        </figure>
-        <figure class="video-card span-6">
-          <video controls preload="none" playsinline poster="../../assets/videos/model-comparison/upgrade-english-poster.jpg" aria-label="Upgraded English video">
-            <source src="../../assets/videos/model-comparison/upgrade-english.mp4" type="video/mp4">
-            Your browser cannot play HTML5 video. <a href="../../assets/videos/model-comparison/upgrade-english.mp4">Download the upgraded English video</a>.
-          </video>
-          <h3>Upgrade English Version</h3>
-          <p>Upgraded English video with a technology-focused visual style.</p>
-        </figure>
-        <figure class="video-card span-6">
-          <video controls preload="none" playsinline poster="../../assets/videos/model-comparison/grok-model-comparison-poster.jpg" aria-label="Grok trial: two-model comparison video">
-            <source src="../../assets/videos/model-comparison/grok-model-comparison.mp4" type="video/mp4">
-            Your browser cannot play HTML5 video. <a href="../../assets/videos/model-comparison/grok-model-comparison.mp4">Download the two-model comparison video</a>.
-          </video>
-          <h3>Grok Trial</h3>
-          <p>A comparison of the two models.</p>
-        </figure>
-      </div>
-      <p class="section-next"><a class="link" href="#videos">View the earlier Dashboard videos</a></p>
-    </div>
-  </section>
-
-  <section class="section" id="videos" aria-labelledby="videos-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="videos-h">Bilingual Dashboard videos</h2>
-        <p>Watch the original Chinese and English releases, followed by the white Operator’s Eye optimized versions. All interfaces use synthetic data.</p>
-      </div>
-      <div class="grid">
-        <figure class="video-card span-6">
-          <h3>Chinese Dashboard walkthrough</h3>
-          <p>A Chinese-language overview of the dashboard and cost analysis.</p>
-          <video controls preload="none" playsinline poster="../../assets/videos/dashboard/dashboard-zh-poster.jpg" aria-label="Chinese Dashboard demonstration video">
-            <source src="../../assets/videos/dashboard/dashboard-zh.mp4" type="video/mp4">
-            Your browser cannot play HTML5 video. <a href="../../assets/videos/dashboard/dashboard-zh.mp4">Download the Chinese video</a>.
-          </video>
-        </figure>
-        <figure class="video-card span-6">
-          <h3>English Dashboard walkthrough</h3>
-          <p>An English-language version of the same HR dashboard demonstration.</p>
-          <video controls preload="none" playsinline poster="../../assets/videos/dashboard/dashboard-en-poster.jpg" aria-label="English Dashboard demonstration video">
-            <source src="../../assets/videos/dashboard/dashboard-en.mp4" type="video/mp4">
-            Your browser cannot play HTML5 video. <a href="../../assets/videos/dashboard/dashboard-en.mp4">Download the English video</a>.
-          </video>
-        </figure>
-      </div>
-      <p class="section-next"><a class="link" href="#optimised-videos">See the optimized videos</a></p>
-    </div>
-  </section>
-
-  <section class="section" id="optimised-videos" aria-labelledby="optimised-videos-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="optimised-videos-h">Optimized Dashboard videos</h2>
-        <p>A rebuilt bilingual release that presents the same cost, headcount, trend and productivity analysis on a clearer light interface.</p>
-      </div>
-      <ul class="optimisation-list" aria-label="What changed in the optimized release">
-        <li><strong>Light visual system:</strong> a white background replaces the dark version, with Deloitte Green and Cost Blue retained.</li>
-        <li><strong>New cost views:</strong> a cost-composition donut and a plan-to-actual variance waterfall.</li>
-        <li><strong>Core analysis retained:</strong> Cost &amp; HC, HC Trends and NSR / GM / Cost per FTE continue to update together.</li>
-        <li><strong>Language-specific timing:</strong> nine scenes follow each language’s own narration and scale to 90% with a caption-safe band.</li>
-      </ul>
-      <div class="grid">
-        <figure class="video-card span-6">
-          <h3>Chinese optimized Dashboard walkthrough</h3>
-          <p>74 seconds, with a light interface and new cost views.</p>
-          <video controls preload="none" playsinline poster="../../assets/videos/dashboard/operator-eye-zh-full-cover.jpg" aria-label="Chinese optimized Dashboard demonstration video">
-            <source src="../../assets/videos/dashboard/operator-eye-zh-full-captioned-16x9.mp4" type="video/mp4">
-            Your browser cannot play HTML5 video. <a href="../../assets/videos/dashboard/operator-eye-zh-full-captioned-16x9.mp4">Download the optimized Chinese video</a>.
-          </video>
-        </figure>
-        <figure class="video-card span-6">
-          <h3>English optimized Dashboard walkthrough</h3>
-          <p>84 seconds, with a light interface and rebuilt bilingual timing.</p>
-          <video controls preload="none" playsinline poster="../../assets/videos/dashboard/operator-eye-en-full-cover.jpg" aria-label="English optimized Dashboard demonstration video">
-            <source src="../../assets/videos/dashboard/operator-eye-en-full-captioned-16x9.mp4" type="video/mp4">
-            Your browser cannot play HTML5 video. <a href="../../assets/videos/dashboard/operator-eye-en-full-captioned-16x9.mp4">Download the optimized English video</a>.
-          </video>
-        </figure>
-      </div>
+      <dl class="case-facts">
+        <div><dt>Problem</dt><dd>Cost and workforce figures are hard to verify while they are being explained.</dd></div>
+        <div><dt>Approach</dt><dd>I set the brief and acceptance checks. AI executes the steps, and I confirm each key checkpoint.</dd></div>
+        <div><dt>Result</dt><dd>An 84-second English optimized walkthrough, with cost composition and budget variance added.</dd></div>
+      </dl>
+      <figure class="feature-video">
+        <video controls preload="none" playsinline poster="../../assets/videos/dashboard/operator-eye-en-full-cover.jpg" aria-label="English optimized Dashboard demonstration video">
+          <source src="../../assets/videos/dashboard/operator-eye-en-full-captioned-16x9.mp4" type="video/mp4">
+          Your browser cannot play HTML5 video. <a href="../../assets/videos/dashboard/operator-eye-en-full-captioned-16x9.mp4">Download the optimized English video</a>.
+        </video>
+        <figcaption>Main video: optimized English Dashboard walkthrough, 84 seconds.</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="section" id="method" aria-labelledby="method-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head">
-        <h2 id="method-h">AI workflow</h2>
-          <p>Start with human judgement, then move through AI execution, staged confirmation and a final review.</p>
-        </div>
-        <ol class="method-grid method-grid--single">
-          <li>
-            <span class="method-n">01</span>
-          <h3>Video brief</h3>
-            <p>Set the audience, content scope, visual standard and language versions.</p>
-          </li>
-          <li>
-            <span class="method-n">02</span>
-          <h3>Production requirements</h3>
-            <p>Turn the structure, visuals, captions and acceptance criteria into AI-executable steps.</p>
-          </li>
-          <li>
-            <span class="method-n">03</span>
-          <h3>Review checkpoints</h3>
-            <p>AI moves step by step and waits for confirmation at each key checkpoint.</p>
-          </li>
-          <li>
-            <span class="method-n">04</span>
-          <h3>Final video review</h3>
-            <p>After completion, AI reflects on the product and proposes three optimisation ideas.</p>
-          </li>
-        </ol>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="method-h">Working method</h2>
+        <p>The Dashboard videos were made in four steps. A person sets the judgement; AI carries out the work.</p>
       </div>
-      <figure class="method-photo span-6 start-7">
-        <img src="../../assets/videos/dashboard/dashboard-workframe-en.jpg" width="1920" height="1080" alt="A production frame from the English Dashboard video" loading="lazy" decoding="async">
-      </figure>
+      <ol class="method-grid">
+        <li>
+          <span class="method-n">01</span>
+          <h3>Set the brief</h3>
+          <p>Define the audience, scope, visual standard and language versions.</p>
+        </li>
+        <li>
+          <span class="method-n">02</span>
+          <h3>Write executable steps</h3>
+          <p>Turn structure, visuals, captions and acceptance checks into instructions AI can follow.</p>
+        </li>
+        <li>
+          <span class="method-n">03</span>
+          <h3>Confirm checkpoints</h3>
+          <p>AI proceeds step by step and waits for confirmation at each key point.</p>
+        </li>
+        <li>
+          <span class="method-n">04</span>
+          <h3>Review the result</h3>
+          <p>Check the finished video, then decide whether another revision is needed.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="section statement" id="reflection" data-moment="word-highlight" aria-labelledby="reflection-h">
+  <section class="section" id="archive" aria-labelledby="archive-h">
     <div class="wrap">
-      <h2 id="reflection-h" class="t-label">Original release review</h2>
-      <p class="mo-wh__text">I set the requirements for the original bilingual releases; AI executed the plan and confirmed each step. The two original videos cost under <strong>RMB 6</strong>; the follow-up work became the white Operator’s Eye versions above.</p>
+      <div class="section-head">
+        <h2 id="archive-h">Other records</h2>
+        <p>Original videos, the Chinese versions and the model comparison remain here, and open only when needed.</p>
+      </div>
+
+      <details class="practice-archive" id="videos">
+        <summary>Original Dashboard videos and the Chinese optimized version</summary>
+        <p class="archive-note">The two original videos cost under RMB 6. All interfaces use synthetic data.</p>
+        <div class="grid">
+          <figure class="video-card span-6">
+            <h3>Original Chinese</h3>
+            <video controls preload="none" playsinline poster="../../assets/videos/dashboard/dashboard-zh-poster.jpg" aria-label="Chinese Dashboard demonstration video">
+              <source src="../../assets/videos/dashboard/dashboard-zh.mp4" type="video/mp4">
+              Your browser cannot play HTML5 video. <a href="../../assets/videos/dashboard/dashboard-zh.mp4">Download the Chinese video</a>.
+            </video>
+          </figure>
+          <figure class="video-card span-6">
+            <h3>Original English</h3>
+            <video controls preload="none" playsinline poster="../../assets/videos/dashboard/dashboard-en-poster.jpg" aria-label="English Dashboard demonstration video">
+              <source src="../../assets/videos/dashboard/dashboard-en.mp4" type="video/mp4">
+              Your browser cannot play HTML5 video. <a href="../../assets/videos/dashboard/dashboard-en.mp4">Download the English video</a>.
+            </video>
+          </figure>
+          <figure class="video-card span-6" id="optimised-videos">
+            <h3>Optimized Chinese</h3>
+            <p>74 seconds, with a light interface.</p>
+            <video controls preload="none" playsinline poster="../../assets/videos/dashboard/operator-eye-zh-full-cover.jpg" aria-label="Chinese optimized Dashboard demonstration video">
+              <source src="../../assets/videos/dashboard/operator-eye-zh-full-captioned-16x9.mp4" type="video/mp4">
+              Your browser cannot play HTML5 video. <a href="../../assets/videos/dashboard/operator-eye-zh-full-captioned-16x9.mp4">Download the optimized Chinese video</a>.
+            </video>
+          </figure>
+        </div>
+      </details>
+
+      <details class="practice-archive" id="model-comparison">
+        <summary>One script, two models</summary>
+        <p class="archive-note">The same script was produced with DeepSeek and Grok to compare presentation and generation cost.</p>
+        <div class="grid">
+          <figure class="video-card span-6">
+            <h3>DeepSeek model</h3>
+            <p>Generation cost: approximately RMB 1.3.</p>
+            <video controls preload="none" playsinline poster="../../assets/videos/model-comparison/deepseek-model-poster.jpg" aria-label="Video generated with the DeepSeek model">
+              <source src="../../assets/videos/model-comparison/deepseek-model.mp4" type="video/mp4">
+              Your browser cannot play HTML5 video. <a href="../../assets/videos/model-comparison/deepseek-model.mp4">Download the DeepSeek model video</a>.
+            </video>
+          </figure>
+          <figure class="video-card span-6">
+            <h3>Grok model</h3>
+            <p>Generation cost: RMB 4.6.</p>
+            <video controls preload="none" playsinline poster="../../assets/videos/model-comparison/grok-model-poster.jpg" aria-label="Video generated with the Grok model">
+              <source src="../../assets/videos/model-comparison/grok-model.mp4" type="video/mp4">
+              Your browser cannot play HTML5 video. <a href="../../assets/videos/model-comparison/grok-model.mp4">Download the Grok model video</a>.
+            </video>
+          </figure>
+          <figure class="video-card span-6">
+            <h3>Upgraded English version</h3>
+            <video controls preload="none" playsinline poster="../../assets/videos/model-comparison/upgrade-english-poster.jpg" aria-label="Upgraded English video">
+              <source src="../../assets/videos/model-comparison/upgrade-english.mp4" type="video/mp4">
+              Your browser cannot play HTML5 video. <a href="../../assets/videos/model-comparison/upgrade-english.mp4">Download the upgraded English video</a>.
+            </video>
+          </figure>
+          <figure class="video-card span-6">
+            <h3>Two-model comparison</h3>
+            <video controls preload="none" playsinline poster="../../assets/videos/model-comparison/grok-model-comparison-poster.jpg" aria-label="Two-model comparison video">
+              <source src="../../assets/videos/model-comparison/grok-model-comparison.mp4" type="video/mp4">
+              Your browser cannot play HTML5 video. <a href="../../assets/videos/model-comparison/grok-model-comparison.mp4">Download the two-model comparison video</a>.
+            </video>
+          </figure>
+        </div>
+      </details>
     </div>
   </section>
 </main>
@@ -312,11 +291,11 @@ main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-templat
       <div class="grid">
         <div class="span-6 stack-5">
           <a class="nav__logo" href="/en/"><span class="mark" data-mark="arc" aria-hidden="true"></span>Ning Li</a>
-          <p class="footer__lede">AI learning, HR practice and reusable working methods.</p>
+          <p class="footer__lede">HR practice, AI workflows and demonstrations that can be checked.</p>
         </div>
         <div class="span-3 start-7 footer__col">
           <h3>Browse</h3>
-          <ul><li><a href="#videos">Original videos</a></li><li><a href="#optimised-videos">Optimized videos</a></li><li><a href="#method">Collaboration method</a></li><li><a href="#reflection">Original review</a></li></ul>
+          <ul><li><a href="#ai-resume-screening">Featured case</a></li><li><a href="#dashboard">Dashboard</a></li><li><a href="#method">Working method</a></li><li><a href="#archive">Other records</a></li></ul>
         </div>
         <div class="span-3 footer__col">
           <h3>Language and contact</h3>

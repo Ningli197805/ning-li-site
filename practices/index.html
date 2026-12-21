@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>领先实践：AI 与人力资源 | 厉宁</title>
-<meta name="description" content="厉宁比较同一脚本的 DeepSeek 与 Grok 生成视频，并记录 Dashboard 中英双语原版与优化版的制作实践。">
+<meta name="description" content="厉宁的 AI 与人力资源实践：先看简历初筛案例的问题、做法和结果，再看 Dashboard 演示与制作方法。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="领先实践：AI 与人力资源 | 厉宁">
-<meta property="og:description" content="同一脚本的 DeepSeek、Grok 对比，以及 Dashboard 中英双语视频的原版、优化版、协作方法与复盘。">
-<meta property="og:image" content="https://ning-li.com/assets/videos/dashboard/operator-eye-zh-full-cover.jpg">
+<meta property="og:description" content="AI 简历初筛案例，以及可复核的人力资源 Dashboard 演示。">
+<meta property="og:image" content="https://ning-li.com/assets/videos/ai-resume-screening/decision-record.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#eeeeeb">
@@ -33,54 +33,44 @@
   --display-tracking-xl: -0.038em;
 }
 .video-card { margin: 0; }
-.video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-lg); background: #111; }
+.video-card video, .feature-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-lg); background: #111; }
 .video-card h3 { margin: var(--s-4) 0 var(--s-1); font-size: var(--t-card); font-weight: 500; }
-.video-card p { margin: 0; color: var(--muted); font-size: var(--t-small); }
+.video-card p, .feature-video figcaption { margin: var(--s-3) 0 0; color: var(--muted); font-size: var(--t-small); }
 main > .hero--statement { height: auto; min-height: 0; padding-bottom: var(--s-7); }
 main > .hero--statement > .wrap { height: auto; display: block; }
 .hero--statement .hero__in { display: block; height: auto; }
-.hero--statement .hero__lead { max-width: none; }
-#model-comparison { height: auto; min-height: 0; }
-.video-version { padding-top: var(--s-5); }
-.video-version h3 { margin: var(--s-2) 0 var(--s-2); font-size: var(--t-card); font-weight: 500; }
-.video-version > p { margin: 0; max-width: 62ch; }
-.optimisation-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--gutter); margin: var(--s-4) 0 0; padding: 0; list-style: none; }
-.optimisation-list li { color: var(--ink); font-size: 16px; line-height: 1.55; }
-.optimisation-list strong { font-weight: 500; }
-.section-next { margin: var(--s-7) 0 0; }
-.ai-feature { height: auto !important; min-height: 0 !important; padding-bottom: var(--s-7); }
-main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(36px, 5vw, 80px); align-items: center; }
-.ai-feature__copy h2 { margin-top: var(--s-3); max-width: 12ch; }
+.hero--statement .hero__lead { max-width: 42rem; }
+.case-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin: var(--s-6) 0 0; }
+.ai-feature .case-facts { grid-template-columns: 1fr; gap: var(--s-4); }
+.case-facts div { padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.case-facts dt { color: var(--muted); font-size: var(--t-small); }
+.case-facts dd { margin: var(--s-2) 0 0; font-size: 18px; line-height: 1.45; }
+.ai-feature, #dashboard, #method, #archive { height: auto !important; min-height: 0 !important; }
+main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(36px, 5vw, 80px); align-items: start; }
+.ai-feature__copy h2 { margin-top: var(--s-3); max-width: 14ch; }
 .ai-feature__copy p { margin-top: var(--s-4); max-width: 58ch; color: var(--muted); }
 .ai-feature__tag { color: var(--accent); font-size: var(--t-label); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
-.ai-feature__cta { margin-top: var(--s-5); }
-.ai-feature__media { margin: 0; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: #050605; }
-.ai-feature__media img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-#optimised-videos .section-head { margin-bottom: var(--s-5); }
-.method-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-6); margin: 0; padding: 0; list-style: none; }
-.method-grid--single { grid-template-columns: 1fr; gap: var(--s-4); }
+.ai-feature__cta { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: var(--s-5); }
+.feature-video { margin: 0; }
+.method-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
 .method-grid li { padding-top: var(--s-4); border-top: 1px solid var(--line); }
 .method-n { display: block; color: var(--muted); font-size: var(--t-small); margin-bottom: var(--s-3); }
 .method-grid h3 { margin: 0 0 var(--s-2); font-size: var(--t-card); font-weight: 500; }
 .method-grid p { margin: 0; }
-.method-photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(520px, var(--ly-fit)); }
-.method-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.practice-archive { margin-top: var(--s-6); border-top: 1px solid var(--line); }
+.practice-archive summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; cursor: pointer; font-weight: 600; }
+.practice-archive summary::after { content: "+"; flex: none; color: var(--muted); font-weight: 400; }
+.practice-archive[open] summary::after { content: "–"; }
+.practice-archive .grid { margin-top: var(--s-5); }
+.archive-note { margin: var(--s-4) 0 0; color: var(--muted); max-width: 62ch; }
 @media (max-width: 1023px) {
   main > section.ai-feature > .wrap.ai-feature__grid { grid-template-columns: 1fr; }
   .ai-feature__copy h2 { max-width: none; }
-  .video-grid { grid-template-columns: 1fr; }
-  .method-photo { height: auto; aspect-ratio: 16 / 9; margin-top: var(--s-7); }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
-  #optimised-videos { --h: 2; }
-  .video-card p { display: none; }
+  .case-facts { grid-template-columns: 1fr; }
+  .ai-feature .feature-video { margin-top: var(--s-6); }
 }
 @media (max-width: 639px) {
-  .hero--statement .hero__facts { display: grid; }
-  .method-grid { grid-template-columns: 1fr; }
-  .optimisation-list { grid-template-columns: 1fr; }
   .video-card p { display: none; }
-  .section-next { margin-top: var(--s-5); }
 }
 </style>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -130,7 +120,7 @@ main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-templat
     <div class="wrap"><div class="hero-text hero__in">
       <div>
         <h1 id="hero-h">AI 与 HR 领先实践</h1>
-        <p class="hero__lead">我将个人学习AI的过程记录下来，希望在成长的道路上与你共同进步！</p>
+        <p class="hero__lead">这里先看已经做成可演示流程的实践：问题是什么，我做了什么，结果如何复核。视频和制作记录放在后面。</p>
       </div>
     </div></div>
   </section>
@@ -138,163 +128,152 @@ main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-templat
   <section class="section ai-feature" id="ai-resume-screening" aria-labelledby="ai-resume-screening-h">
     <div class="wrap ai-feature__grid">
       <div class="ai-feature__copy">
-        <span class="ai-feature__tag">AI 与 HR 领先实践 / 精选实践案例</span>
+        <span class="ai-feature__tag">主案例</span>
         <h2 id="ai-resume-screening-h">AI 简历初筛与候选人评估</h2>
-        <p>将一份 PDF 简历转化为结构化候选人档案，包括候选人摘要、岗位匹配分数、评分理由、定制面试问题，以及用于横向比较的共享看板。项目重点不是让 AI 代替招聘判断，而是减少重复性初筛工作、统一首轮评估标准，并让每个结论都能回到原文证据。</p>
-        <p>我负责从候选人上传、信息提取、岗位评分到人工复核的端到端原型设计与实现。下方页面收录了三个方案视频，以及一个由 Grok 根据提示词生成的演示视频。</p>
-        <p class="ai-feature__cta"><a class="btn btn--primary" href="ai-resume-screening/index.html">阅读全文<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
+        <p>招聘初筛重复、标准不一，结论也很难回到简历原文。这个原型把一份 PDF 简历整理成可复核的候选人档案。</p>
+        <dl class="case-facts">
+          <div><dt>问题</dt><dd>首轮筛选耗时，判断难以横向比较。</dd></div>
+          <div><dt>做法</dt><dd>提取信息、给出匹配理由和面试问题，再由人复核。</dd></div>
+          <div><dt>结果</dt><dd>每个结论都能回到原文证据。演示数据均为合成数据。</dd></div>
+        </dl>
+        <p class="ai-feature__cta">
+          <a class="btn btn--primary" href="ai-resume-screening/index.html">阅读完整案例<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </p>
       </div>
-      <figure class="ai-feature__media">
-        <img src="../assets/videos/ai-resume-screening/decision-record.png" width="1600" height="900" alt="From resume to reviewable decision — AI candidate evaluation concept" loading="lazy" decoding="async">
+      <figure class="feature-video">
+        <video controls preload="none" playsinline poster="../assets/videos/ai-resume-screening/option-b-poster.png" aria-label="AI 简历初筛中文演示">
+          <source src="../assets/videos/ai-resume-screening/option-b-signal-in-motion-zh.mp4" type="video/mp4">
+          你的浏览器不支持 HTML5 视频。<a href="../assets/videos/ai-resume-screening/option-b-signal-in-motion-zh.mp4">下载演示视频</a>。
+        </video>
+        <figcaption>主演示：上传、处理、候选人档案和共享看板。约 60 秒。</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section" id="model-comparison" aria-labelledby="model-comparison-h">
+  <section class="section" id="dashboard" aria-labelledby="dashboard-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="model-comparison-h">同一脚本，两个模型</h2>
-        <p>同一个脚本分别由 DeepSeek 和 Grok 生成，用来比较两个模型在视频任务中的呈现效果与生成成本。</p>
+        <h2 id="dashboard-h">Dashboard 演示</h2>
+        <p>第二个实践是把人力资源成本、编制和人效做成可以逐步核对的演示。界面使用合成数据。</p>
       </div>
-      <div class="grid">
-        <figure class="video-card span-6">
-          <video controls preload="none" playsinline poster="../assets/videos/model-comparison/deepseek-model-poster.jpg" aria-label="DeepSeek 模型生成视频">
-            <source src="../assets/videos/model-comparison/deepseek-model.mp4" type="video/mp4">
-            你的浏览器不支持 HTML5 视频。<a href="../assets/videos/model-comparison/deepseek-model.mp4">下载 DeepSeek 模型视频</a>。
-          </video>
-          <h3>DeepSeek 模型</h3>
-          <p>生成成本大约 1.3 元。</p>
-        </figure>
-        <figure class="video-card span-6">
-          <video controls preload="none" playsinline poster="../assets/videos/model-comparison/grok-model-poster.jpg" aria-label="Grok 模型生成视频">
-            <source src="../assets/videos/model-comparison/grok-model.mp4" type="video/mp4">
-            你的浏览器不支持 HTML5 视频。<a href="../assets/videos/model-comparison/grok-model.mp4">下载 Grok 模型视频</a>。
-          </video>
-          <h3>Grok 模型</h3>
-          <p>生成成本 4.6 元。</p>
-        </figure>
-        <figure class="video-card span-6">
-          <video controls preload="none" playsinline poster="../assets/videos/model-comparison/upgrade-english-poster.jpg" aria-label="升级版英文视频">
-            <source src="../assets/videos/model-comparison/upgrade-english.mp4" type="video/mp4">
-            你的浏览器不支持 HTML5 视频。<a href="../assets/videos/model-comparison/upgrade-english.mp4">下载升级版英文视频</a>。
-          </video>
-          <h3>英文升级版</h3>
-          <p>升级版英文视频，科技风格。</p>
-        </figure>
-        <figure class="video-card span-6">
-          <video controls preload="none" playsinline poster="../assets/videos/model-comparison/grok-model-comparison-poster.jpg" aria-label="Grok 尝鲜：两个模型对比视频">
-            <source src="../assets/videos/model-comparison/grok-model-comparison.mp4" type="video/mp4">
-            你的浏览器不支持 HTML5 视频。<a href="../assets/videos/model-comparison/grok-model-comparison.mp4">下载两个模型对比视频</a>。
-          </video>
-          <h3>Grok 尝鲜</h3>
-          <p>两个模型对比视频。</p>
-        </figure>
-      </div>
-      <p class="section-next"><a class="link" href="#videos">查看之前的 Dashboard 视频</a></p>
-    </div>
-  </section>
-
-  <section class="section" id="videos" aria-labelledby="videos-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="videos-h">Dashboard 双语视频</h2>
-        <p>先看原始中文、英文版本，再看白色 Operator’s Eye 优化版。所有界面均使用 synthetic data。</p>
-      </div>
-      <div class="grid">
-        <figure class="video-card span-6">
-          <h3>中文版 Dashboard 展示</h3>
-          <p>使用合成数据演示人力资源仪表盘的整体路径与成本分析。</p>
-          <video controls preload="none" playsinline poster="../assets/videos/dashboard/dashboard-zh-poster.jpg" aria-label="中文版 Dashboard 展示视频">
-            <source src="../assets/videos/dashboard/dashboard-zh.mp4" type="video/mp4">
-            你的浏览器不支持 HTML5 视频。<a href="../assets/videos/dashboard/dashboard-zh.mp4">下载中文视频</a>。
-          </video>
-        </figure>
-        <figure class="video-card span-6">
-          <h3>English Dashboard walkthrough</h3>
-          <p>An English version of the same HR dashboard demonstration.</p>
-          <video controls preload="none" playsinline poster="../assets/videos/dashboard/dashboard-en-poster.jpg" aria-label="English Dashboard demonstration video">
-            <source src="../assets/videos/dashboard/dashboard-en.mp4" type="video/mp4">
-            Your browser cannot play HTML5 video. <a href="../assets/videos/dashboard/dashboard-en.mp4">Download the English video</a>.
-          </video>
-        </figure>
-      </div>
-      <p class="section-next"><a class="link" href="#optimised-videos">查看优化版视频</a></p>
-    </div>
-  </section>
-
-  <section class="section" id="optimised-videos" aria-labelledby="optimised-videos-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="optimised-videos-h">优化版 Dashboard 双语视频</h2>
-        <p>重做后的中英文版本，用更清晰的白色界面呈现同一套成本、编制、趋势和人效分析。</p>
-      </div>
-      <ul class="optimisation-list" aria-label="优化版的具体调整">
-        <li><strong>白底视觉体系：</strong>由深色背景改为浅色背景，保留 Deloitte Green 与 Cost Blue。</li>
-        <li><strong>新增成本视图：</strong>加入成本构成环形图和预算差异瀑布图。</li>
-        <li><strong>核心分析保留：</strong>Cost &amp; HC、HC Trends、NSR / GM / Cost per FTE 继续联动。</li>
-        <li><strong>双语分别排轴：</strong>九个场景按中英文各自旁白时长重排，并缩至画布 90% 留出字幕安全区。</li>
-      </ul>
-      <div class="grid">
-        <figure class="video-card span-6">
-          <h3>中文优化版 Dashboard 展示</h3>
-          <p>74 秒，白色系统，新增成本构成与预算差异图。</p>
-          <video controls preload="none" playsinline poster="../assets/videos/dashboard/operator-eye-zh-full-cover.jpg" aria-label="中文优化版 Dashboard 展示视频">
-            <source src="../assets/videos/dashboard/operator-eye-zh-full-captioned-16x9.mp4" type="video/mp4">
-            你的浏览器不支持 HTML5 视频。<a href="../assets/videos/dashboard/operator-eye-zh-full-captioned-16x9.mp4">下载中文优化版视频</a>。
-          </video>
-        </figure>
-        <figure class="video-card span-6">
-          <h3>English optimized Dashboard walkthrough</h3>
-          <p>84 seconds, with a light interface and rebuilt bilingual timing.</p>
-          <video controls preload="none" playsinline poster="../assets/videos/dashboard/operator-eye-en-full-cover.jpg" aria-label="English optimized Dashboard demonstration video">
-            <source src="../assets/videos/dashboard/operator-eye-en-full-captioned-16x9.mp4" type="video/mp4">
-            Your browser cannot play HTML5 video. <a href="../assets/videos/dashboard/operator-eye-en-full-captioned-16x9.mp4">Download the optimized English video</a>.
-          </video>
-        </figure>
-      </div>
+      <dl class="case-facts">
+        <div><dt>问题</dt><dd>成本和人员数据分散，讲解时不容易核对。</dd></div>
+        <div><dt>做法</dt><dd>先定目标和验收条件，AI 按步骤执行，关键节点由我确认。</dd></div>
+        <div><dt>结果</dt><dd>形成 74 秒中文优化版，并补上成本构成和预算差异。</dd></div>
+      </dl>
+      <figure class="feature-video">
+        <video controls preload="none" playsinline poster="../assets/videos/dashboard/operator-eye-zh-full-cover.jpg" aria-label="中文优化版 Dashboard 展示视频">
+          <source src="../assets/videos/dashboard/operator-eye-zh-full-captioned-16x9.mp4" type="video/mp4">
+          你的浏览器不支持 HTML5 视频。<a href="../assets/videos/dashboard/operator-eye-zh-full-captioned-16x9.mp4">下载中文优化版视频</a>。
+        </video>
+        <figcaption>主视频：中文优化版 Dashboard，74 秒。</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="section" id="method" aria-labelledby="method-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="method-h">AI 协作方法</h2>
-          <p>从人的判断开始，到 AI 执行、逐步确认，再到成品与复盘。</p>
-        </div>
-        <ol class="method-grid method-grid--single">
-          <li>
-            <span class="method-n">01</span>
-            <h3>定义视频目标</h3>
-            <p>先明确观众、内容范围、视觉标准和语言版本。</p>
-          </li>
-          <li>
-            <span class="method-n">02</span>
-            <h3>制定执行要求</h3>
-            <p>把结构、画面、字幕和验收条件写成 AI 可以执行的步骤。</p>
-          </li>
-          <li>
-            <span class="method-n">03</span>
-            <h3>关键节点确认</h3>
-            <p>AI 按步骤推进，每个关键节点都需要与我确认后再继续。</p>
-          </li>
-          <li>
-            <span class="method-n">04</span>
-            <h3>成品与后续优化</h3>
-            <p>视频完成后，AI 进一步反思并提出三项优化建议。</p>
-          </li>
-        </ol>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="method-h">制作方法</h2>
+        <p>Dashboard 视频按这四步完成。人负责判断，AI 负责执行。</p>
       </div>
-      <figure class="method-photo span-6 start-7">
-        <img src="../assets/videos/dashboard/dashboard-workframe-zh.jpg" width="1920" height="1080" alt="Dashboard 视频制作过程中的一帧" loading="lazy" decoding="async">
-      </figure>
+      <ol class="method-grid">
+        <li>
+          <span class="method-n">01</span>
+          <h3>定义目标</h3>
+          <p>先明确观众、内容范围、视觉标准和语言版本。</p>
+        </li>
+        <li>
+          <span class="method-n">02</span>
+          <h3>写成可执行步骤</h3>
+          <p>把结构、画面、字幕和验收条件写成 AI 可以执行的要求。</p>
+        </li>
+        <li>
+          <span class="method-n">03</span>
+          <h3>关键节点确认</h3>
+          <p>AI 按步骤推进，每个关键节点确认后再继续。</p>
+        </li>
+        <li>
+          <span class="method-n">04</span>
+          <h3>成品与复盘</h3>
+          <p>完成后核对结果，再决定是否继续优化。</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="section statement" id="reflection" data-moment="word-highlight" aria-labelledby="reflection-h">
+  <section class="section" id="archive" aria-labelledby="archive-h">
     <div class="wrap">
-      <h2 id="reflection-h" class="t-label">原版成本与复盘</h2>
-      <p class="mo-wh__text">原始中英双语视频由我提出要求，AI 按既定步骤执行并逐步确认。两条原版视频成本低于 <strong>6 元</strong>；后续优化最终形成了上方两条白色 Operator’s Eye 完整版。</p>
+      <div class="section-head">
+        <h2 id="archive-h">其他记录</h2>
+        <p>原版视频、英文版本和模型对比仍保留在这里，需要时再打开。</p>
+      </div>
+
+      <details class="practice-archive" id="videos">
+        <summary>Dashboard 原版与英文视频</summary>
+        <p class="archive-note">两条原版视频成本低于 6 元。所有界面均使用合成数据。</p>
+        <div class="grid">
+          <figure class="video-card span-6">
+            <h3>中文原版</h3>
+            <video controls preload="none" playsinline poster="../assets/videos/dashboard/dashboard-zh-poster.jpg" aria-label="中文版 Dashboard 展示视频">
+              <source src="../assets/videos/dashboard/dashboard-zh.mp4" type="video/mp4">
+              你的浏览器不支持 HTML5 视频。<a href="../assets/videos/dashboard/dashboard-zh.mp4">下载中文视频</a>。
+            </video>
+          </figure>
+          <figure class="video-card span-6">
+            <h3>英文原版</h3>
+            <video controls preload="none" playsinline poster="../assets/videos/dashboard/dashboard-en-poster.jpg" aria-label="English Dashboard demonstration video">
+              <source src="../assets/videos/dashboard/dashboard-en.mp4" type="video/mp4">
+              你的浏览器不支持 HTML5 视频。<a href="../assets/videos/dashboard/dashboard-en.mp4">下载英文视频</a>。
+            </video>
+          </figure>
+          <figure class="video-card span-6" id="optimised-videos">
+            <h3>英文优化版</h3>
+            <p>84 秒，浅色界面。</p>
+            <video controls preload="none" playsinline poster="../assets/videos/dashboard/operator-eye-en-full-cover.jpg" aria-label="English optimized Dashboard demonstration video">
+              <source src="../assets/videos/dashboard/operator-eye-en-full-captioned-16x9.mp4" type="video/mp4">
+              你的浏览器不支持 HTML5 视频。<a href="../assets/videos/dashboard/operator-eye-en-full-captioned-16x9.mp4">下载英文优化版视频</a>。
+            </video>
+          </figure>
+        </div>
+      </details>
+
+      <details class="practice-archive" id="model-comparison">
+        <summary>同一脚本的模型对比</summary>
+        <p class="archive-note">同一个脚本分别由 DeepSeek 和 Grok 生成，用来比较呈现效果和生成成本。</p>
+        <div class="grid">
+          <figure class="video-card span-6">
+            <h3>DeepSeek 模型</h3>
+            <p>生成成本大约 1.3 元。</p>
+            <video controls preload="none" playsinline poster="../assets/videos/model-comparison/deepseek-model-poster.jpg" aria-label="DeepSeek 模型生成视频">
+              <source src="../assets/videos/model-comparison/deepseek-model.mp4" type="video/mp4">
+              你的浏览器不支持 HTML5 视频。<a href="../assets/videos/model-comparison/deepseek-model.mp4">下载 DeepSeek 模型视频</a>。
+            </video>
+          </figure>
+          <figure class="video-card span-6">
+            <h3>Grok 模型</h3>
+            <p>生成成本 4.6 元。</p>
+            <video controls preload="none" playsinline poster="../assets/videos/model-comparison/grok-model-poster.jpg" aria-label="Grok 模型生成视频">
+              <source src="../assets/videos/model-comparison/grok-model.mp4" type="video/mp4">
+              你的浏览器不支持 HTML5 视频。<a href="../assets/videos/model-comparison/grok-model.mp4">下载 Grok 模型视频</a>。
+            </video>
+          </figure>
+          <figure class="video-card span-6">
+            <h3>英文升级版</h3>
+            <video controls preload="none" playsinline poster="../assets/videos/model-comparison/upgrade-english-poster.jpg" aria-label="升级版英文视频">
+              <source src="../assets/videos/model-comparison/upgrade-english.mp4" type="video/mp4">
+              你的浏览器不支持 HTML5 视频。<a href="../assets/videos/model-comparison/upgrade-english.mp4">下载升级版英文视频</a>。
+            </video>
+          </figure>
+          <figure class="video-card span-6">
+            <h3>两个模型对比</h3>
+            <video controls preload="none" playsinline poster="../assets/videos/model-comparison/grok-model-comparison-poster.jpg" aria-label="两个模型对比视频">
+              <source src="../assets/videos/model-comparison/grok-model-comparison.mp4" type="video/mp4">
+              你的浏览器不支持 HTML5 视频。<a href="../assets/videos/model-comparison/grok-model-comparison.mp4">下载两个模型对比视频</a>。
+            </video>
+          </figure>
+        </div>
+      </details>
     </div>
   </section>
 </main>
@@ -312,11 +291,11 @@ main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-templat
       <div class="grid">
         <div class="span-6 stack-5">
           <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>厉宁 Ning Li</a>
-          <p class="footer__lede">AI 学习、人力资源实践与可复用的工作方法。</p>
+          <p class="footer__lede">人力资源实践、AI 工作流与可复核的演示。</p>
         </div>
         <div class="span-3 start-7 footer__col">
           <h3>浏览</h3>
-          <ul><li><a href="#videos">原版视频</a></li><li><a href="#optimised-videos">优化版视频</a></li><li><a href="#method">协作方法</a></li><li><a href="#reflection">原版复盘</a></li></ul>
+          <ul><li><a href="#ai-resume-screening">主案例</a></li><li><a href="#dashboard">Dashboard</a></li><li><a href="#method">制作方法</a></li><li><a href="#archive">其他记录</a></li></ul>
         </div>
         <div class="span-3 footer__col">
           <h3>语言与联系</h3>
