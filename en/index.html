@@ -59,7 +59,6 @@
   #contact { --padt: 64px; --padb: 48px; }
   #marathon .grid > * { grid-column: 1 / -1; }
   #work .recent-card { gap: var(--s-5); padding: var(--s-4); }
-  #work .recent-card:nth-child(2) { display: none; }
   #work .recent-card .panel { height: 200px; }
   .stat-line { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); margin: var(--s-5) 0; }
   .stat-line > div:last-child { grid-column: 1 / -1; }
@@ -97,8 +96,9 @@
       <div class="nav__item"><a class="nav__link" href="/en/about/">About</a></div>
       <div class="nav__item"><a class="nav__link" href="/en/career/clients/">Client work</a></div>
       <div class="nav__item"><a class="nav__link" href="/en/practices/">Leading practice</a></div>
-      <div class="nav__item"><a class="nav__link" href="/en/marathon/">Marathon</a></div>
-      <div class="nav__item"><a class="nav__link" href="/en/father/">My father</a></div>
+      <p class="nav__group">Personal</p>
+      <div class="nav__item nav__item--personal"><a class="nav__link" href="/en/marathon/">Marathon</a></div>
+      <div class="nav__item nav__item--personal"><a class="nav__link" href="/en/father/">My father</a></div>
     </nav>
     <div class="nav__actions">
       <a class="nav__lang" href="/" lang="zh-CN" hreflang="zh-CN">中文</a>
@@ -117,7 +117,7 @@
       <div class="hero__text span-5">
         <p class="t-label">Shenzhen · HR Director</p>
         <h1 id="hero-h">HR Transformation and AI Delivery</h1>
-        <p class="hero__lead">I turn organisation design, shared services and AI into operating processes that work. I lead HR Shared Services and AI-driven transformation at Deloitte China. This site records the work, methods and running.</p>
+        <p class="hero__lead">I turn organisation design, shared services and AI into operating processes that work. I lead HR Shared Services and AI-driven transformation at Deloitte China. This site records the work and the methods.</p>
         <div class="btn-row home-hero-actions">
           <a class="btn btn--primary" href="#work">Explore Practices &amp; Cases<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="/en/about/#contact">Contact Ning</a>
@@ -168,6 +168,13 @@
     </div>
   </section>
 
+  <section class="section statement" id="method" data-moment="word-highlight" aria-labelledby="method-h">
+    <div class="wrap">
+      <h2 id="method-h" class="t-label">Working process</h2>
+      <p class="mo-wh__text">Start with the real problem. Clarify the process and roles, then use systems and AI to turn repeated work into a service that can be checked. Technology is not the finish line; stable operations are.</p>
+    </div>
+  </section>
+
   <section class="section" id="marathon" aria-labelledby="marathon-h">
     <div class="wrap grid grid--top">
       <div class="span-6">
@@ -192,12 +199,6 @@
     </div>
   </section>
 
-  <section class="section statement" id="method" data-moment="word-highlight" aria-labelledby="method-h">
-    <div class="wrap">
-      <h2 id="method-h" class="t-label">Working process</h2>
-      <p class="mo-wh__text">Start with the real problem. Clarify the process and roles, then use systems and AI to turn repeated work into a service that can be checked. Technology is not the finish line; stable operations are.</p>
-    </div>
-  </section>
 </main>
 
 <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
@@ -207,13 +208,17 @@
         <h2 id="close-h">Discuss organisations and AI</h2>
         <p>If you are working on organisation transformation, HR shared services or AI in real operations, send a message.</p>
       </div>
-      <a class="btn btn--primary" href="https://ning-li.com/en/about/#contact">Contact Ning<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <div class="home-contact-actions">
+        <a class="btn btn--primary" href="mailto:lining78@sina.com">Send an email<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <button class="btn btn--secondary contact-copy" type="button" data-copy="1602204695">Copy WeChat</button>
+        <a class="link" href="/en/about/#contact">See contact details</a>
+      </div>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-5">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Ning Li</a>
-          <p class="footer__lede">HR, organisation transformation, AI practice and marathon running.</p>
+          <p class="footer__lede">HR Director focused on organisation transformation, shared services and AI delivery.</p>
         </div>
         <div class="span-3 start-7 footer__col">
           <h3>Browse</h3>
@@ -221,7 +226,7 @@
         </div>
         <div class="span-3 footer__col">
           <h3>Language and contact</h3>
-          <ul><li><a href="../" lang="zh-CN" hreflang="zh-CN">中文</a></li><li><a href="mailto:lining78@sina.com">Send an email</a></li><li><a href="#top">Back to top</a></li></ul>
+          <ul><li><a href="../" lang="zh-CN" hreflang="zh-CN">中文</a></li><li><a href="mailto:lining78@sina.com">Send an email</a></li><li><a href="/en/about/#contact">WeChat and contact</a></li><li><a href="#top">Back to top</a></li></ul>
         </div>
       </div>
       <div class="footer__legal">

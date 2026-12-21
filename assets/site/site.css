@@ -44,7 +44,125 @@ html[lang="en"] :is(h1, h2, h3, .t-h1, .t-h2, .t-h3) {
   white-space: nowrap;
 }
 
+/* ---------------------------------------------------------------- contact actions */
+.contact-details a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contact-wechat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.contact-copy:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.contact-copy:focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 2px;
+}
+.home-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.home-contact-actions .btn--secondary {
+  border-color: color-mix(in oklab, var(--p-inv-ink) 42%, transparent);
+  color: var(--p-inv-ink);
+  background: transparent;
+}
+.home-contact-actions .link {
+  color: var(--p-inv-ink);
+}
+.contact-dock {
+  display: none;
+}
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  body.nav-locked {
+    padding-bottom: 0;
+  }
+  .contact-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    border-top: 1px solid var(--line);
+    background: color-mix(in oklab, var(--p-bg) 94%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .contact-dock a,
+  .contact-dock button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .contact-dock a {
+    background: var(--p-accent);
+    color: #fff;
+  }
+  .contact-dock button {
+    border: 1px solid var(--line-strong);
+    background: var(--p-bg);
+    color: var(--p-ink);
+  }
+  body.nav-locked .contact-dock {
+    display: none;
+  }
+  .reading-actions {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
 /* ---------------------------------------------------------------- one navigation */
+.nav__group {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .site-nav .nav__group + .nav__item--personal {
+    margin-left: 8px;
+    padding-left: 12px;
+    border-left: 1px solid var(--line);
+  }
+}
+@media (max-width: 1023px) {
+  .nav.is-open .nav__group {
+    display: block;
+    margin: 18px 0 2px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+  }
+}
 .site-nav {
   z-index: 80;
   background: var(--p-bg);
