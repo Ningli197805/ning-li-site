@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>领先实践：AI 与人力资源 | 厉宁</title>
-<meta name="description" content="厉宁的 AI 与人力资源实践：先看简历初筛案例的问题、做法和结果，再看 Dashboard 演示与制作方法。">
+<meta name="description" content="厉宁的 AI 与人力资源实践：先看简历初筛案例的问题、做法和结果，再看 Talent Station 与 Dashboard 演示及制作方法。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="领先实践：AI 与人力资源 | 厉宁">
-<meta property="og:description" content="AI 简历初筛案例，以及可复核的人力资源 Dashboard 演示。">
+<meta property="og:description" content="AI 简历初筛案例，以及可复核的 Talent Station 与人力资源 Dashboard 演示。">
 <meta property="og:image" content="https://ning-li.com/assets/videos/ai-resume-screening/decision-record.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -45,13 +45,21 @@ main > .hero--statement > .wrap { height: auto; display: block; }
 .case-facts div { padding-top: var(--s-4); border-top: 1px solid var(--line); }
 .case-facts dt { color: var(--muted); font-size: var(--t-small); }
 .case-facts dd { margin: var(--s-2) 0 0; font-size: 18px; line-height: 1.45; }
-.ai-feature, #dashboard, #method, #archive { height: auto !important; min-height: 0 !important; }
+.ai-feature, #talent-station, #dashboard, #method, #archive { height: auto !important; min-height: 0 !important; }
 main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(36px, 5vw, 80px); align-items: start; }
 .ai-feature__copy h2 { margin-top: var(--s-3); max-width: 14ch; }
 .ai-feature__copy p { margin-top: var(--s-4); max-width: 58ch; color: var(--muted); }
 .ai-feature__tag { color: var(--accent); font-size: var(--t-label); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
 .ai-feature__cta { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: var(--s-5); }
 .feature-video { margin: 0; }
+#talent-station { scroll-margin-top: var(--nav); }
+.talent-station__video { margin-top: var(--s-6); }
+.talent-station__copy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-6); margin-top: var(--s-6); }
+.talent-station__copy > p { margin: 0; color: var(--ink); max-width: 58ch; }
+.talent-station__chapter { padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.talent-station__chapter h3 { margin: 0 0 var(--s-3); font-size: var(--t-card); font-weight: 500; line-height: 1.35; }
+.talent-station__chapter p { margin: 0; max-width: 58ch; }
+.talent-station__note { margin: var(--s-5) 0 0; padding: var(--s-3) var(--s-4); border-left: 2px solid var(--accent); background: var(--p-surface); color: var(--ink); font-size: var(--t-small); max-width: 62ch; }
 .method-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
 .method-grid li { padding-top: var(--s-4); border-top: 1px solid var(--line); }
 .method-n { display: block; color: var(--muted); font-size: var(--t-small); margin-bottom: var(--s-3); }
@@ -68,6 +76,7 @@ main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-templat
   .ai-feature__copy h2 { max-width: none; }
   .case-facts { grid-template-columns: 1fr; }
   .ai-feature .feature-video { margin-top: var(--s-6); }
+  .talent-station__copy { grid-template-columns: 1fr; gap: var(--s-5); }
 }
 @media (max-width: 639px) {
   .video-card p { display: none; }
@@ -147,6 +156,38 @@ main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-templat
         </video>
         <figcaption>主演示：上传、处理、候选人档案和共享看板。约 60 秒。</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="section" id="talent-station" aria-labelledby="talent-station-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="ai-feature__tag">最新实践</span>
+        <h2 id="talent-station-h">Talent Station仪表盘</h2>
+        <p>告别外购报表的高成本与数天排期等待——依托 iTalent 统一账号体系，一站式人力洞察平台 <strong>Talent Station</strong> 正式亮相。</p>
+      </div>
+      <figure class="feature-video talent-station__video">
+        <video controls preload="none" playsinline width="1920" height="1080" poster="../assets/videos/talent-station/talent-station-intro-zh-poster.jpg" aria-label="Talent Station仪表盘中文演示视频">
+          <source src="../assets/videos/talent-station/talent-station-intro-zh-1080p60.mp4" type="video/mp4">
+          你的浏览器不支持 HTML5 视频。<a href="../assets/videos/talent-station/talent-station-intro-zh-1080p60.mp4">下载 Talent Station 演示视频</a>。
+        </video>
+        <figcaption>92 秒中文演示，1080p / 60 fps。所有数据均为模拟。</figcaption>
+      </figure>
+      <div class="talent-station__copy">
+        <p>进入高管简报页，全所一万八千多名员工的规模、净流动与离职达标进度一屏尽览，核心异动自动置顶提示。</p>
+        <p>在人员总览，十个全局维度一键筛选；从业务线一路下钻到具体团队，二十一城分布与中国地图气泡毫秒级同步联动。</p>
+        <p>切到趋势与画像，跨财年人数走势、每月入离职净值一目了然；轻拖年龄与司龄滑轨，就能自由切分人群、实时重算结构占比。</p>
+        <p>在离职分析模块，全员与高绩效人群双线对标年度目标；点击任一月份柱体，右侧前五大离职原因即刻联动定位。</p>
+        <div class="talent-station__chapter">
+          <h3>【01:02–01:15｜多维拆解与交叉热力】</h3>
+          <p>面对复杂对比，不仅支持十四维拆解与图钉固定快照，还能一键生成编制堆叠图与“业务线乘职级”离职热力图，精准锁定风险单元。</p>
+        </div>
+        <div class="talent-station__chapter">
+          <h3>【01:15–01:30｜安全闭环与业务价值】</h3>
+          <p>配合自定义业务编组、一键导出，以及按行级权限自动隔离的扫码分享，让取数从几天缩短到几秒，全面替代 Qlik 与手工月报，让数据真正驱动人才决策。</p>
+        </div>
+      </div>
+      <p class="talent-station__note"><strong>备注：</strong>所有数据均为模拟，并非真实数据。</p>
     </div>
   </section>
 
@@ -295,7 +336,7 @@ main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-templat
         </div>
         <div class="span-3 start-7 footer__col">
           <h3>浏览</h3>
-          <ul><li><a href="#ai-resume-screening">主案例</a></li><li><a href="#dashboard">Dashboard</a></li><li><a href="#method">制作方法</a></li><li><a href="#archive">其他记录</a></li></ul>
+          <ul><li><a href="#ai-resume-screening">主案例</a></li><li><a href="#talent-station">Talent Station</a></li><li><a href="#dashboard">Dashboard</a></li><li><a href="#method">制作方法</a></li><li><a href="#archive">其他记录</a></li></ul>
         </div>
         <div class="span-3 footer__col">
           <h3>语言与联系</h3>

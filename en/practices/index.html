@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Leading practice: AI and HR | Ning Li</title>
-<meta name="description" content="Ning Li's AI and HR practice: the resume-screening case first, then the Dashboard demonstration and working method.">
+<meta name="description" content="Ning Li's AI and HR practice: the resume-screening case first, then the Talent Station and Dashboard demonstrations and working method.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Leading practice: AI and HR | Ning Li">
-<meta property="og:description" content="An AI resume-screening case, followed by a reviewable HR Dashboard demonstration.">
+<meta property="og:description" content="An AI resume-screening case, followed by the Talent Station dashboard and a reviewable HR Dashboard demonstration.">
 <meta property="og:image" content="https://ning-li.com/assets/videos/ai-resume-screening/decision-record.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -45,13 +45,21 @@ main > .hero--statement > .wrap { height: auto; display: block; }
 .case-facts div { padding-top: var(--s-4); border-top: 1px solid var(--line); }
 .case-facts dt { color: var(--muted); font-size: var(--t-small); }
 .case-facts dd { margin: var(--s-2) 0 0; font-size: 18px; line-height: 1.45; }
-.ai-feature, #dashboard, #method, #archive { height: auto !important; min-height: 0 !important; }
+.ai-feature, #talent-station, #dashboard, #method, #archive { height: auto !important; min-height: 0 !important; }
 main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(36px, 5vw, 80px); align-items: start; }
 .ai-feature__copy h2 { margin-top: var(--s-3); max-width: 16ch; }
 .ai-feature__copy p { margin-top: var(--s-4); max-width: 58ch; color: var(--muted); }
 .ai-feature__tag { color: var(--accent); font-size: var(--t-label); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
 .ai-feature__cta { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: var(--s-5); }
 .feature-video { margin: 0; }
+#talent-station { scroll-margin-top: var(--nav); }
+.talent-station__video { margin-top: var(--s-6); }
+.talent-station__copy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-6); margin-top: var(--s-6); }
+.talent-station__copy > p { margin: 0; color: var(--ink); max-width: 58ch; }
+.talent-station__chapter { padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.talent-station__chapter h3 { margin: 0 0 var(--s-3); font-size: var(--t-card); font-weight: 500; line-height: 1.35; }
+.talent-station__chapter p { margin: 0; max-width: 58ch; }
+.talent-station__note { margin: var(--s-5) 0 0; padding: var(--s-3) var(--s-4); border-left: 2px solid var(--accent); background: var(--p-surface); color: var(--ink); font-size: var(--t-small); max-width: 62ch; }
 .method-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
 .method-grid li { padding-top: var(--s-4); border-top: 1px solid var(--line); }
 .method-n { display: block; color: var(--muted); font-size: var(--t-small); margin-bottom: var(--s-3); }
@@ -68,6 +76,7 @@ main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-templat
   .ai-feature__copy h2 { max-width: none; }
   .case-facts { grid-template-columns: 1fr; }
   .ai-feature .feature-video { margin-top: var(--s-6); }
+  .talent-station__copy { grid-template-columns: 1fr; gap: var(--s-5); }
 }
 @media (max-width: 639px) {
   .video-card p { display: none; }
@@ -147,6 +156,38 @@ main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-templat
         </video>
         <figcaption>Main demonstration: from the source resume to the candidate record, score and human review. About 60 seconds.</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="section" id="talent-station" aria-labelledby="talent-station-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="ai-feature__tag">Latest practice</span>
+        <h2 id="talent-station-h">Talent Station dashboard</h2>
+        <p>Leave behind the high cost of externally purchased reports and days of waiting for report schedules—built on iTalent’s unified account system, the one-stop people-insights platform <strong>Talent Station</strong> makes its debut.</p>
+      </div>
+      <figure class="feature-video talent-station__video">
+        <video controls preload="none" playsinline width="1920" height="1080" poster="../../assets/videos/talent-station/talent-station-intro-zh-poster.jpg" aria-label="Talent Station dashboard demonstration in Chinese">
+          <source src="../../assets/videos/talent-station/talent-station-intro-zh-1080p60.mp4" type="video/mp4">
+          Your browser cannot play HTML5 video. <a href="../../assets/videos/talent-station/talent-station-intro-zh-1080p60.mp4">Download the Talent Station demonstration</a>.
+        </video>
+        <figcaption>92-second Chinese demonstration, 1080p at 60 fps. All data is simulated.</figcaption>
+      </figure>
+      <div class="talent-station__copy">
+        <p>On the Executive Briefing page, the scale of the firm’s more than 18,000 employees, net workforce movements and progress against attrition targets can be seen on one screen, with key movements automatically pinned to the top as alerts.</p>
+        <p>In the People Overview, ten global dimensions can be filtered with one click; drill down from business lines to specific teams while the distribution across 21 cities and the bubbles on the China map sync in milliseconds.</p>
+        <p>Switch to Trends and Profile to see headcount movements across fiscal years and monthly net joins and exits at a glance; drag the age and tenure sliders to segment the population freely and recalculate structural shares in real time.</p>
+        <p>In the attrition analysis module, compare the overall workforce and high performers against annual targets on two tracks; click any monthly bar to locate the top five exit reasons on the right immediately.</p>
+        <div class="talent-station__chapter">
+          <h3>【01:02–01:15 | Multi-dimensional breakdown and cross-analysis heatmap】</h3>
+          <p>For complex comparisons, the platform supports 14-dimension breakdowns and pinned snapshots, and can generate headcount stacked charts and a “business line × grade” attrition heatmap with one click to pinpoint risk units.</p>
+        </div>
+        <div class="talent-station__chapter">
+          <h3>【01:15–01:30 | Security loop and business value】</h3>
+          <p>Combined with custom business groups, one-click export and QR-code sharing automatically isolated by row-level permissions, data access shrinks from days to seconds, fully replacing Qlik and manual monthly reports so data truly drives talent decisions.</p>
+        </div>
+      </div>
+      <p class="talent-station__note"><strong>Note:</strong> All data is simulated, not real data.</p>
     </div>
   </section>
 
@@ -295,7 +336,7 @@ main > section.ai-feature > .wrap.ai-feature__grid { display: grid; grid-templat
         </div>
         <div class="span-3 start-7 footer__col">
           <h3>Browse</h3>
-          <ul><li><a href="#ai-resume-screening">Featured case</a></li><li><a href="#dashboard">Dashboard</a></li><li><a href="#method">Working method</a></li><li><a href="#archive">Other records</a></li></ul>
+          <ul><li><a href="#ai-resume-screening">Featured case</a></li><li><a href="#talent-station">Talent Station</a></li><li><a href="#dashboard">Dashboard</a></li><li><a href="#method">Working method</a></li><li><a href="#archive">Other records</a></li></ul>
         </div>
         <div class="span-3 footer__col">
           <h3>Language and contact</h3>
