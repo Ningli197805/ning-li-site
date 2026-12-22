@@ -28,8 +28,8 @@ No build command, Node runtime, database, server middleware or GitHub Actions wo
 - `/en/marathon/shanghai-2020/`: English Shanghai Marathon second-marathon story and photo gallery
 - `/practices/`: Chinese leading-practice page
 - `/en/practices/`: English leading-practice page
-- `/zone/`: Chinese private-area gate; unlocks the encrypted bilingual HRSSC briefing and two videos
-- `/en/zone/`: English private-area gate for the same encrypted bilingual briefing and videos
+- `/zone/`: Chinese private-area gate; unlocks a directory table linking to the encrypted bilingual HRSSC briefing and two videos
+- `/en/zone/`: English private-area gate for the same encrypted directory, briefing and videos
 - `/credits.html`: photo sources and usage boundaries
 
 ## Current boundaries

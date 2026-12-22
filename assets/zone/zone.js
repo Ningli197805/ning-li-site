@@ -41,6 +41,15 @@
       showLabel: '显示密码',
       hideLabel: '隐藏密码',
       zoneLabel: '专区',
+      directoryTitle: '专区内容',
+      directoryLead: '这里汇总专区内的页面与资料。',
+      tableContent: '内容',
+      tableIntro: '介绍',
+      tableAccess: '入口',
+      entryMeta: '双语演示 · 20 页 · 含两个开场视频',
+      entryDescription: 'HRSSC 的通用介绍',
+      openLabel: '打开页面',
+      backLabel: '返回目录',
       experienceTitle: 'HRSSC 标准介绍',
       frameTitle: '专区演示页面：HRSSC 标准介绍',
       signOut: '退出专区',
@@ -59,6 +68,15 @@
       showLabel: 'Show password',
       hideLabel: 'Hide password',
       zoneLabel: 'Private',
+      directoryTitle: 'Private content',
+      directoryLead: 'Pages and materials collected in the private area.',
+      tableContent: 'Content',
+      tableIntro: 'Introduction',
+      tableAccess: 'Access',
+      entryMeta: 'Bilingual presentation · 20 slides · Two opening videos',
+      entryDescription: 'General introduction to HRSSC',
+      openLabel: 'Open page',
+      backLabel: 'Back to index',
       experienceTitle: 'HRSSC standard briefing',
       frameTitle: 'Private presentation: HRSSC standard briefing',
       signOut: 'Sign out',
@@ -80,7 +98,9 @@
 
   let bundle = null;
   let activeKey = null;
+  let activePageHtml = '';
   let activeFrame = null;
+  let frameGeneration = 0;
   const pendingVideoLoads = new Map();
   const sentVideos = new Set();
 
@@ -273,11 +293,13 @@
     if (!activeKey || !bundle?.assets?.[id] || !activeFrame?.contentWindow) throw new Error('Video is not available.');
     if (sentVideos.has(id)) return;
     if (pendingVideoLoads.has(id)) return pendingVideoLoads.get(id);
+    const generation = frameGeneration;
+    const frame = activeFrame;
     const job = (async () => {
       try {
         const buffer = await decryptAsset(id, activeKey, bundle);
-        if (!activeFrame?.contentWindow || document.documentElement.dataset.zoneState !== 'unlocked') return;
-        activeFrame.contentWindow.postMessage(
+        if (generation !== frameGeneration || frame !== activeFrame || !frame?.contentWindow) return;
+        frame.contentWindow.postMessage(
           { source: 'ning-zone-parent', type: 'video-data', id, mime: bundle.assets[id].mime, buffer },
           '*',
           [buffer]
@@ -307,7 +329,7 @@
 
   function warmVideos() {
     window.setTimeout(() => {
-      if (!activeKey || document.documentElement.dataset.zoneState !== 'unlocked') return;
+      if (!activeKey || document.documentElement.dataset.zoneState !== 'unlocked' || document.documentElement.dataset.zoneView !== 'content') return;
       pushVideo('video-cn')
         .then(() => pushVideo('video-en'))
         .catch(() => {});
@@ -315,6 +337,7 @@
   }
 
   function resetVideoState() {
+    frameGeneration++;
     activeFrame = null;
     sentVideos.clear();
     pendingVideoLoads.clear();
@@ -322,30 +345,16 @@
 
   function clearSession() {
     activeKey = null;
+    activePageHtml = '';
     resetVideoState();
     try {
       window.sessionStorage.removeItem(STORAGE_KEY);
     } catch {}
   }
 
-  function showExperience(pageHtml) {
-    if (!unlocked) return;
-    resetVideoState();
-    unlocked.innerHTML = [
-      '<div class="zone-experience">',
-      '  <div class="zone-experience__bar">',
-      '    <div class="zone-experience__id"><span class="t-label">' + copy.zoneLabel + '</span><span class="zone-experience__title">' + copy.experienceTitle + '</span></div>',
-      '    <button class="zone-exit" type="button" data-zone-exit>' + copy.signOut + '</button>',
-      '  </div>',
-      '  <p class="zone-experience__hint">' + copy.mobileHint + '</p>',
-      '  <iframe class="zone-frame" data-zone-frame title="' + copy.frameTitle + '" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>',
-      '</div>',
-    ].join('');
-    activeFrame = unlocked.querySelector('[data-zone-frame]');
-    activeFrame.addEventListener('load', warmVideos, { once: true });
-    activeFrame.srcdoc = prepareEmbeddedPage(pageHtml);
-    unlocked.hidden = false;
+  function finishUnlockView() {
     if (gate) gate.hidden = true;
+    unlocked.hidden = false;
     form?.reset();
     if (passwordField) passwordField.type = 'password';
     if (toggle) {
@@ -355,8 +364,61 @@
     }
     setStatus('');
     document.documentElement.dataset.zoneState = 'unlocked';
-    unlocked.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function renderDirectory() {
+    if (!unlocked) return;
+    resetVideoState();
+    unlocked.innerHTML = [
+      '<section class="zone-directory" aria-labelledby="zone-directory-title">',
+      '  <div class="zone-directory__head">',
+      '    <p class="t-label">' + copy.zoneLabel + '</p>',
+      '    <h1 id="zone-directory-title">' + copy.directoryTitle + '</h1>',
+      '    <p class="zone-directory__lead">' + copy.directoryLead + '</p>',
+      '  </div>',
+      '  <div class="zone-table-wrap">',
+      '    <table class="zone-table">',
+      '      <thead><tr><th scope="col">' + copy.tableContent + '</th><th scope="col">' + copy.tableIntro + '</th><th scope="col">' + copy.tableAccess + '</th></tr></thead>',
+      '      <tbody>',
+      '        <tr>',
+      '          <td data-label="' + copy.tableContent + '"><strong class="zone-table__title">' + copy.experienceTitle + '</strong><span class="zone-table__meta">' + copy.entryMeta + '</span></td>',
+      '          <td data-label="' + copy.tableIntro + '"><p class="zone-table__desc">' + copy.entryDescription + '</p></td>',
+      '          <td data-label="' + copy.tableAccess + '"><a class="btn btn--primary zone-open" href="#hrssc-briefing" data-zone-open="hrssc-briefing"><span>' + copy.openLabel + '</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></td>',
+      '        </tr>',
+      '      </tbody>',
+      '    </table>',
+      '  </div>',
+      '</section>',
+    ].join('');
+    document.documentElement.dataset.zoneView = 'directory';
+    finishUnlockView();
+    unlocked.focus({ preventScroll: true });
+  }
+
+  function renderContent() {
+    if (!unlocked) return;
+    if (!activePageHtml) {
+      renderDirectory();
+      return;
+    }
+    resetVideoState();
+    unlocked.innerHTML = [
+      '<div class="zone-experience">',
+      '  <div class="zone-experience__bar">',
+      '    <div class="zone-experience__id"><button class="zone-back" type="button" data-zone-back>&larr; ' + copy.backLabel + '</button><span class="zone-experience__sep" aria-hidden="true">/</span><span class="zone-experience__title">' + copy.experienceTitle + '</span></div>',
+      '    <button class="zone-exit" type="button" data-zone-exit>' + copy.signOut + '</button>',
+      '  </div>',
+      '  <p class="zone-experience__hint">' + copy.mobileHint + '</p>',
+      '  <iframe class="zone-frame" data-zone-frame title="' + copy.frameTitle + '" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>',
+      '</div>',
+    ].join('');
+    activeFrame = unlocked.querySelector('[data-zone-frame]');
+    activeFrame.addEventListener('load', warmVideos, { once: true });
+    activeFrame.srcdoc = prepareEmbeddedPage(activePageHtml);
+    document.documentElement.dataset.zoneView = 'content';
+    finishUnlockView();
+    unlocked.focus({ preventScroll: true });
   }
 
   async function unlockWithKey(key, currentBundle) {
@@ -364,7 +426,8 @@
     const pageHtml = decoder.decode(pageBuffer);
     activeKey = key;
     bundle = currentBundle;
-    showExperience(pageHtml);
+    activePageHtml = pageHtml;
+    renderDirectory();
   }
 
   async function restoreSession() {
@@ -433,8 +496,9 @@
       } catch {}
       activeKey = key;
       bundle = currentBundle;
+      activePageHtml = pageHtml;
       setBusy(false);
-      showExperience(pageHtml);
+      renderDirectory();
     } catch (error) {
       setBusy(false);
       if (error instanceof AssetLoadError) {
@@ -468,10 +532,23 @@
 
   function bindExperienceActions() {
     unlocked?.addEventListener('click', event => {
-      const button = event.target.closest?.('[data-zone-exit]');
-      if (!button) return;
-      clearSession();
-      window.location.reload();
+      const exitButton = event.target.closest?.('[data-zone-exit]');
+      if (exitButton) {
+        clearSession();
+        window.location.reload();
+        return;
+      }
+      const backButton = event.target.closest?.('[data-zone-back]');
+      if (backButton) {
+        event.preventDefault();
+        renderDirectory();
+        return;
+      }
+      const openLink = event.target.closest?.('[data-zone-open]');
+      if (openLink) {
+        event.preventDefault();
+        renderContent();
+      }
     });
   }
 
