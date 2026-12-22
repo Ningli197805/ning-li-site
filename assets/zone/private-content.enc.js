@@ -6,32 +6,32 @@ window.NING_ZONE_BUNDLE = {
     "name": "PBKDF2",
     "hash": "SHA-256",
     "iterations": 600000,
-    "salt": "PA7HGIiHvVnAtXEgbNQNVA"
+    "salt": "hRHGhCLHkwcWE4MuV_tHPQ"
   },
   "assets": {
     "page": {
       "kind": "html",
       "mime": "text/html; charset=utf-8",
       "script": "private-page.enc.js",
-      "iv": "SdmuIlYTJpekVGeR",
+      "iv": "5PWjJ9VUIkjBOBaR",
       "bytes": 566375,
       "encryptedBytes": 566391
-    },
+    }
+  },
+  "media": {
     "video-cn": {
       "kind": "video",
       "mime": "video/mp4",
-      "script": "private-video-cn.enc.js",
-      "iv": "3MGbj4j3VuS6GzwC",
+      "src": "media/hrssc-opening-cn.mp4",
       "bytes": 15131825,
-      "encryptedBytes": 15131841
+      "encrypted": false
     },
     "video-en": {
       "kind": "video",
       "mime": "video/mp4",
-      "script": "private-video-en.enc.js",
-      "iv": "rnehViMzrGLVR3aR",
+      "src": "media/hrssc-opening-en.mp4",
       "bytes": 17363243,
-      "encryptedBytes": 17363259
+      "encrypted": false
     }
   }
 };

@@ -28,16 +28,16 @@ No build command, Node runtime, database, server middleware or GitHub Actions wo
 - `/en/marathon/shanghai-2020/`: English Shanghai Marathon second-marathon story and photo gallery
 - `/practices/`: Chinese leading-practice page
 - `/en/practices/`: English leading-practice page
-- `/zone/`: Chinese private-area gate; unlocks a directory table linking to the encrypted bilingual HRSSC briefing and two videos
-- `/en/zone/`: English private-area gate for the same encrypted directory, briefing and videos
+- `/zone/`: Chinese private-area gate; unlocks a directory table linking to the encrypted bilingual HRSSC briefing and public MP4 videos
+- `/en/zone/`: English private-area gate for the same directory, encrypted briefing and public MP4 videos
 - `/credits.html`: photo sources and usage boundaries
 
 ## Current boundaries
 
 - The client case is anonymised as a globally leading dairy group. The public page does not show the client's name, logo or brand links.
 - The formal portrait, work photograph and marathon photograph were supplied by Ning Li. Photographer, event-organizer and race-photo permissions must be confirmed before public deployment.
-- The private area contains only ciphertext for the HTML briefing and both videos, plus public KDF/IV metadata.
-  It ships no username, password, plaintext HTML or plaintext MP4. Login and decryption run in the browser;
-  this is not a server-side account system.
+- The HTML briefing is encrypted, and the publish root ships no username, password or plaintext HTML.
+  The two videos under `assets/zone/media/` are intentionally unencrypted public MP4 files for reliable mobile streaming;
+  anyone with their URLs can watch them without logging in.
 - The rest of the site uses a mail link. It does not process form submissions, payments or sensitive data.
 - The custom domain is configured through `CNAME` as `ning-li.com`.

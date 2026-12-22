@@ -100,9 +100,6 @@
   let activeKey = null;
   let activePageHtml = '';
   let activeFrame = null;
-  let frameGeneration = 0;
-  const pendingVideoLoads = new Map();
-  const sentVideos = new Set();
 
   function fromBase64Url(value) {
     if (typeof value !== 'string' || !/^[A-Za-z0-9_-]+$/.test(value)) throw new Error('Invalid base64url value.');
@@ -148,8 +145,10 @@
       !Number.isInteger(value?.kdf?.iterations) ||
       value.kdf.iterations < 100000 ||
       value?.assets?.page?.kind !== 'html' ||
-      value?.assets?.['video-cn']?.kind !== 'video' ||
-      value?.assets?.['video-en']?.kind !== 'video'
+      value?.media?.['video-cn']?.kind !== 'video' ||
+      typeof value?.media?.['video-cn']?.src !== 'string' ||
+      value?.media?.['video-en']?.kind !== 'video' ||
+      typeof value?.media?.['video-en']?.src !== 'string'
     ) {
       throw new Error('Zone bundle unavailable.');
     }
@@ -220,53 +219,15 @@
     }
   }
 
-  const EMBED_STYLE = [
-    '<style id="ning-zone-embed-adjust">',
-    '@media (max-width:760px){#notes{display:none!important}}',
-    '#zone-vid-status{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:31;',
-    'display:none;padding:12px 18px;border-radius:999px;background:rgba(7,8,10,.92);',
-    'border:1px solid rgba(134,188,37,.55);color:#86BC25;font:700 15px/1.4 Arial,sans-serif;',
-    'text-align:center;pointer-events:none}',
-    '</style>',
-  ].join('');
-
-  const VIDEO_BRIDGE_SCRIPT = [
-    '<script>',
-    '(function(){',
-    'var urls={},pending=null;',
-    'window.__zoneVideoUrls=urls;',
-    'function statusEl(){var el=document.getElementById("zone-vid-status");if(!el){el=document.createElement("div");el.id="zone-vid-status";document.body.appendChild(el);}return el;}',
-    'function setStatus(text){var el=statusEl();el.textContent=text||"";el.style.display=text?"block":"none";}',
-    'function isEnglish(){return document.body.classList.contains("lang-en");}',
-    'window.__VIDS=["video-cn","video-en"];',
-    'window.__openVid=function(i){',
-    'var id=i===1?"video-en":"video-cn";var v=document.getElementById("vid-player");if(!v)return;',
-    'document.body.classList.add("show-vid");',
-    'if(urls[id]){if(v.getAttribute("src")!==urls[id])v.setAttribute("src",urls[id]);v.currentTime=0;v.play().catch(function(){});return;}',
-    'if(pending===id)return;pending=id;v.pause();v.removeAttribute("src");v.load();',
-    'setStatus(isEnglish()?"Decrypting video securely…":"正在安全解密视频…");',
-    'window.parent.postMessage({source:"ning-zone-frame",type:"video-request",id:id},"*");',
-    '};',
-    'window.__closeVid=function(){var v=document.getElementById("vid-player");if(v)v.pause();document.body.classList.remove("show-vid");pending=null;setStatus("");};',
-    'window.addEventListener("message",function(event){',
-    'if(event.source!==window.parent)return;var msg=event.data||{};if(msg.source!=="ning-zone-parent")return;',
-    'if(msg.type==="video-data"){var id=msg.id;if(!id||!msg.buffer)return;urls[id]=URL.createObjectURL(new Blob([msg.buffer],{type:msg.mime||"video/mp4"}));',
-    'if(pending===id){pending=null;setStatus("");var v=document.getElementById("vid-player");if(v&&document.body.classList.contains("show-vid")){v.setAttribute("src",urls[id]);v.currentTime=0;v.play().catch(function(){});}}return;}',
-    'if(msg.type==="video-error"&&pending===msg.id){pending=null;setStatus(isEnglish()?"Unable to decrypt this video. Please try again.":"视频解密失败，请重试。");}',
-    '});',
-    '})();',
-    '</script>',
-  ].join('');
+  const EMBED_STYLE = '<style id="ning-zone-embed-adjust">@media (max-width:760px){#notes{display:none!important}}</style>';
 
   function prepareEmbeddedPage(source) {
     let html = source;
-    const videoStart = html.indexOf('<script>window.__VIDS=');
-    if (videoStart !== -1) {
-      const videoEnd = html.indexOf('</script>', videoStart);
-      if (videoEnd !== -1) {
-        html = html.slice(0, videoStart) + VIDEO_BRIDGE_SCRIPT + html.slice(videoEnd + '</script>'.length);
-      }
-    }
+    const currentBundle = bundle || loadBundle();
+    const videoCnUrl = new URL(currentBundle.media['video-cn'].src, SCRIPT_BASE).href;
+    const videoEnUrl = new URL(currentBundle.media['video-en'].src, SCRIPT_BASE).href;
+    html = html.replace('"HRSSC_Standard_Intro_Opening_CN_1080p60.mp4"', JSON.stringify(videoCnUrl));
+    html = html.replace('"HRSSC_Standard_Intro_Opening_EN_1080p60.mp4"', JSON.stringify(videoEnUrl));
     html = html.replace(
       "localStorage.getItem('sk-lang')",
       "(function(){try{return localStorage.getItem('sk-lang')}catch(e){return null}})()"
@@ -283,70 +244,10 @@
     return html;
   }
 
-  function postVideoError(id) {
-    try {
-      activeFrame?.contentWindow?.postMessage({ source: 'ning-zone-parent', type: 'video-error', id }, '*');
-    } catch {}
-  }
-
-  async function pushVideo(id) {
-    if (!activeKey || !bundle?.assets?.[id] || !activeFrame?.contentWindow) throw new Error('Video is not available.');
-    if (sentVideos.has(id)) return;
-    if (pendingVideoLoads.has(id)) return pendingVideoLoads.get(id);
-    const generation = frameGeneration;
-    const frame = activeFrame;
-    const job = (async () => {
-      try {
-        const buffer = await decryptAsset(id, activeKey, bundle);
-        if (generation !== frameGeneration || frame !== activeFrame || !frame?.contentWindow) return;
-        frame.contentWindow.postMessage(
-          { source: 'ning-zone-parent', type: 'video-data', id, mime: bundle.assets[id].mime, buffer },
-          '*',
-          [buffer]
-        );
-        sentVideos.add(id);
-      } catch (error) {
-        console.warn('zone: video decrypt', error);
-        postVideoError(id);
-      }
-    })();
-    pendingVideoLoads.set(id, job);
-    try {
-      await job;
-    } finally {
-      pendingVideoLoads.delete(id);
-    }
-  }
-
-  function handleFrameMessage(event) {
-    if (!activeFrame || event.source !== activeFrame.contentWindow) return;
-    const message = event.data || {};
-    if (message.source !== 'ning-zone-frame') return;
-    if (message.type === 'video-request' && (message.id === 'video-cn' || message.id === 'video-en')) {
-      pushVideo(message.id).catch(() => postVideoError(message.id));
-    }
-  }
-
-  function warmVideos() {
-    window.setTimeout(() => {
-      if (!activeKey || document.documentElement.dataset.zoneState !== 'unlocked' || document.documentElement.dataset.zoneView !== 'content') return;
-      pushVideo('video-cn')
-        .then(() => pushVideo('video-en'))
-        .catch(() => {});
-    }, 250);
-  }
-
-  function resetVideoState() {
-    frameGeneration++;
-    activeFrame = null;
-    sentVideos.clear();
-    pendingVideoLoads.clear();
-  }
-
   function clearSession() {
     activeKey = null;
     activePageHtml = '';
-    resetVideoState();
+    activeFrame = null;
     try {
       window.sessionStorage.removeItem(STORAGE_KEY);
     } catch {}
@@ -369,7 +270,7 @@
 
   function renderDirectory() {
     if (!unlocked) return;
-    resetVideoState();
+    activeFrame = null;
     unlocked.innerHTML = [
       '<section class="zone-directory" aria-labelledby="zone-directory-title">',
       '  <div class="zone-directory__head">',
@@ -402,7 +303,7 @@
       renderDirectory();
       return;
     }
-    resetVideoState();
+    activeFrame = null;
     unlocked.innerHTML = [
       '<div class="zone-experience">',
       '  <div class="zone-experience__bar">',
@@ -414,7 +315,6 @@
       '</div>',
     ].join('');
     activeFrame = unlocked.querySelector('[data-zone-frame]');
-    activeFrame.addEventListener('load', warmVideos, { once: true });
     activeFrame.srcdoc = prepareEmbeddedPage(activePageHtml);
     document.documentElement.dataset.zoneView = 'content';
     finishUnlockView();
@@ -594,7 +494,6 @@
     usernameField.addEventListener('input', clearFieldError);
     passwordField.addEventListener('input', clearFieldError);
     bindPasswordToggle();
-    window.addEventListener('message', handleFrameMessage);
 
     if (!window.crypto?.subtle) {
       form.querySelectorAll('input, button').forEach(control => {
