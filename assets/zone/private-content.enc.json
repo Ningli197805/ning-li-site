@@ -1,0 +1,16 @@
+{
+  "format": "ning-li-zone",
+  "version": 1,
+  "kdf": {
+    "name": "PBKDF2",
+    "hash": "SHA-256",
+    "iterations": 600000,
+    "salt": "gzmY7vduYA2u6wBl31IWgg"
+  },
+  "cipher": {
+    "name": "AES-GCM",
+    "iv": "B46mkpHuW4xALKbr",
+    "tagLength": 128,
+    "ciphertext": "z-yP_q_BuQYgMBlzwhRLf6fa5cQFUnuTSGUoruCS1vA1rfDfPrVvSH1pe2nCj4mUvgxZCEWqHqigCM5E4lZFcPIuqfBJeIo0vzPlnbg_rt2b-eaGgnm83AzJq-bZ85gXcfCCsqEl7aOlzwZqo-eW075808j1mxyoeu72AmJ5DceZ-v-m8Mz-dHx_-OzfmCRW4u1QPzKFa4gE_50MyAbzxxn2NlbeXapi7NOeC6f_hujms0H27anqqezeATs3iDgBZ8e6fsm-Nm5hLhhsYqsjnegwof7kLBIcMXUJ-XIl2s3ZGf4hdsHXxJBK_9JWV9rH2ny5PaVyDG6cxPEn6JQ4OT_ZajZhrLthxIYG6kiQpcb4Plb4Mw4sjqW2rYaw8quJrjJRvrijPbAEkP5tFc-c3n6dIvu4yZe2kLnDOWWdHs-pUpU14M0U49cms7Y3o8HIv2sLMzyICp98DWWkfYjFbporX6Q9Mw0W7cYNBa3b0-MvIJT_8F6oYoDdF4F7enIb0jWYL4ObJ5c5mlfyxU1ZFz-PG0TNZ3lBDtonq547BCBJTodSa69k63_DL87pDkA0x-jij3YDnN064NGUWVBcM-W5wSPv4x8PilJeYbSCiFmEYG8C59Pagc9fAdQF5KSsB69GPI8qyYJfyXKGR9-cDMxxa-HMLmBk5XV5OCwIwyHE_e4wEIics3tKM9sxlsdbaZPLzU4WeEow5PMVZTzHBdw9997FDxQ8_dSrSdwKPEeW0hnVOaW91qVDt74_o5sW_z6SyCziqUi6F4ewoXjU9KUuYw"
+  }
+}

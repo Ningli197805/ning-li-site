@@ -152,6 +152,14 @@ html[lang="en"] :is(h1, h2, h3, .t-h1, .t-h2, .t-h3) {
     padding-left: 12px;
     border-left: 1px solid var(--line);
   }
+  .site-nav .nav__item--zone {
+    margin-left: 8px;
+    padding-left: 12px;
+    border-left: 1px solid var(--line);
+  }
+  .site-nav .nav__item--zone .nav__link {
+    font-weight: 600;
+  }
 }
 @media (max-width: 1023px) {
   .nav.is-open .nav__group {

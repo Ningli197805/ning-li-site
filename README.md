@@ -28,11 +28,15 @@ No build command, Node runtime, database, server middleware or GitHub Actions wo
 - `/en/marathon/shanghai-2020/`: English Shanghai Marathon second-marathon story and photo gallery
 - `/practices/`: Chinese leading-practice page
 - `/en/practices/`: English leading-practice page
+- `/zone/`: Chinese private area (encrypted client-side gate; placeholder content)
+- `/en/zone/`: English private area (same encrypted placeholder)
 - `/credits.html`: photo sources and usage boundaries
 
 ## Current boundaries
 
 - The client case is anonymised as a globally leading dairy group. The public page does not show the client's name, logo or brand links.
 - The formal portrait, work photograph and marathon photograph were supplied by Ning Li. Photographer, event-organizer and race-photo permissions must be confirmed before public deployment.
-- The site uses a mail link. It does not process form submissions, payments or sensitive data.
+- The private area contains only ciphertext in the publish root and ships no username or password. Its login
+  check runs in the browser; it is not a server-side account system.
+- The rest of the site uses a mail link. It does not process form submissions, payments or sensitive data.
 - The custom domain is configured through `CNAME` as `ning-li.com`.
