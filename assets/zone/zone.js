@@ -1,10 +1,13 @@
 (function () {
   'use strict';
 
-  const FORMAT = 'ning-li-zone';
-  const VERSION = 1;
-  const AAD_PREFIX = 'ning-li-zone:v1:';
-  const STORAGE_KEY = 'ning-li-zone-key-v1';
+  const FORMAT = 'ning-li-zone-bundle';
+  const VERSION = 2;
+  const AAD_PREFIX = 'ning-li-zone:v2:';
+  const STORAGE_KEY = 'ning-li-zone-key-v2';
+  const SCRIPT_BASE = new URL('./', document.currentScript?.src || window.location.href);
+
+  class AssetLoadError extends Error {}
 
   function takeEntryUsername() {
     try {
@@ -27,27 +30,39 @@
   const copy = {
     zh: {
       verifying: '正在验证…',
+      unlocking: '正在安全解密专区内容…',
       invalid: '用户名或密码不正确，请重新输入。',
       missingUsername: '请输入用户名。',
       missingPassword: '请输入密码。',
-      unavailable: '暂时无法完成验证，请稍后重试。',
+      unavailable: '专区资源暂时无法加载，请稍后重试。',
       unsupported: '当前浏览器不支持安全解锁，请使用较新版本的浏览器。',
       show: '显示',
       hide: '隐藏',
       showLabel: '显示密码',
       hideLabel: '隐藏密码',
+      zoneLabel: '专区',
+      experienceTitle: 'HRSSC 标准介绍',
+      frameTitle: '专区演示页面：HRSSC 标准介绍',
+      signOut: '退出专区',
+      mobileHint: '演示为 16:9 横屏版；手机竖屏时可横屏或使用电脑查看。',
     },
     en: {
       verifying: 'Checking…',
+      unlocking: 'Decrypting private content…',
       invalid: 'The username or password is incorrect. Please try again.',
       missingUsername: 'Enter your username.',
       missingPassword: 'Enter your password.',
-      unavailable: 'Verification is temporarily unavailable. Please try again.',
+      unavailable: 'Private content is temporarily unavailable. Please try again.',
       unsupported: 'This browser cannot unlock the private area. Please use a current browser.',
       show: 'Show',
       hide: 'Hide',
       showLabel: 'Show password',
       hideLabel: 'Hide password',
+      zoneLabel: 'Private',
+      experienceTitle: 'HRSSC standard briefing',
+      frameTitle: 'Private presentation: HRSSC standard briefing',
+      signOut: 'Sign out',
+      mobileHint: 'This is a 16:9 presentation. Rotate your phone or use a computer for a larger view.',
     },
   }[language];
 
@@ -62,6 +77,12 @@
   const status = document.querySelector('#zone-status');
   const encoder = new TextEncoder();
   const decoder = new TextDecoder('utf-8', { fatal: true });
+
+  let bundle = null;
+  let activeKey = null;
+  let activeFrame = null;
+  const pendingVideoLoads = new Map();
+  const sentVideos = new Set();
 
   function fromBase64Url(value) {
     if (typeof value !== 'string' || !/^[A-Za-z0-9_-]+$/.test(value)) throw new Error('Invalid base64url value.');
@@ -90,29 +111,29 @@
     else field.removeAttribute('aria-invalid');
   }
 
-  function setBusy(busy) {
+  function setBusy(busy, label) {
     if (!submit) return;
     submit.disabled = busy;
     submit.setAttribute('aria-busy', String(busy));
-    if (submitLabel) submitLabel.textContent = busy ? copy.verifying : submit.dataset.label;
+    if (submitLabel) submitLabel.textContent = busy ? (label || copy.verifying) : submit.dataset.label;
   }
 
-  async function loadEnvelope() {
-    const envelope = window.NING_ZONE_ENVELOPE;
+  function loadBundle() {
+    const value = window.NING_ZONE_BUNDLE;
     if (
-      envelope?.format !== FORMAT ||
-      envelope?.version !== VERSION ||
-      envelope?.kdf?.name !== 'PBKDF2' ||
-      envelope?.kdf?.hash !== 'SHA-256' ||
-      !Number.isInteger(envelope?.kdf?.iterations) ||
-      envelope.kdf.iterations < 100000 ||
-      envelope?.cipher?.name !== 'AES-GCM' ||
-      envelope?.cipher?.tagLength !== 128 ||
-      typeof envelope?.cipher?.ciphertext !== 'string'
+      value?.format !== FORMAT ||
+      value?.version !== VERSION ||
+      value?.kdf?.name !== 'PBKDF2' ||
+      value?.kdf?.hash !== 'SHA-256' ||
+      !Number.isInteger(value?.kdf?.iterations) ||
+      value.kdf.iterations < 100000 ||
+      value?.assets?.page?.kind !== 'html' ||
+      value?.assets?.['video-cn']?.kind !== 'video' ||
+      value?.assets?.['video-en']?.kind !== 'video'
     ) {
-      throw new Error('Zone envelope unavailable.');
+      throw new Error('Zone bundle unavailable.');
     }
-    return envelope;
+    return value;
   }
 
   async function deriveKey(username, password, salt, iterations, extractable = false) {
@@ -132,25 +153,197 @@
     );
   }
 
-  async function decryptPayload(key, envelope) {
-    const iv = fromBase64Url(envelope.cipher.iv);
-    const ciphertext = fromBase64Url(envelope.cipher.ciphertext);
-    const additionalData = encoder.encode(`${AAD_PREFIX}${envelope.kdf.iterations}`);
-    const plaintext = await crypto.subtle.decrypt(
-      { name: 'AES-GCM', iv, additionalData, tagLength: 128 },
-      key,
-      ciphertext
-    );
-    const payload = JSON.parse(decoder.decode(plaintext));
-    if (typeof payload?.[language] !== 'string' || !payload[language].trim()) {
-      throw new Error('Zone payload is missing this language.');
-    }
-    return payload;
+  function loadCiphertext(id, meta) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = new URL(meta.script, SCRIPT_BASE).href;
+      script.async = true;
+      script.dataset.zoneAsset = id;
+      script.addEventListener('load', () => {
+        const encoded = window.NING_ZONE_CIPHERTEXT?.[id];
+        if (typeof encoded === 'string' && encoded.length) resolve({ encoded, script });
+        else {
+          script.remove();
+          reject(new AssetLoadError(`Ciphertext ${id} missing.`));
+        }
+      }, { once: true });
+      script.addEventListener('error', () => {
+        script.remove();
+        reject(new AssetLoadError(`Ciphertext ${id} failed to load.`));
+      }, { once: true });
+      document.head.append(script);
+    });
   }
 
-  function showUnlocked(payload) {
+  async function decryptAsset(id, key, currentBundle) {
+    const meta = currentBundle.assets[id];
+    if (!meta) throw new Error(`Unknown zone asset ${id}.`);
+    let loaded;
+    try {
+      loaded = await loadCiphertext(id, meta);
+    } catch (error) {
+      if (error instanceof AssetLoadError) throw error;
+      throw new AssetLoadError(`Ciphertext ${id} failed to load.`);
+    }
+    try {
+      const ciphertext = fromBase64Url(loaded.encoded);
+      const iv = fromBase64Url(meta.iv);
+      const additionalData = encoder.encode(`${AAD_PREFIX}${currentBundle.kdf.iterations}:${id}`);
+      return await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv, additionalData, tagLength: 128 },
+        key,
+        ciphertext
+      );
+    } finally {
+      if (window.NING_ZONE_CIPHERTEXT) delete window.NING_ZONE_CIPHERTEXT[id];
+      loaded.script.remove();
+    }
+  }
+
+  const EMBED_STYLE = [
+    '<style id="ning-zone-embed-adjust">',
+    '@media (max-width:760px){#notes{display:none!important}}',
+    '#zone-vid-status{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:31;',
+    'display:none;padding:12px 18px;border-radius:999px;background:rgba(7,8,10,.92);',
+    'border:1px solid rgba(134,188,37,.55);color:#86BC25;font:700 15px/1.4 Arial,sans-serif;',
+    'text-align:center;pointer-events:none}',
+    '</style>',
+  ].join('');
+
+  const VIDEO_BRIDGE_SCRIPT = [
+    '<script>',
+    '(function(){',
+    'var urls={},pending=null;',
+    'window.__zoneVideoUrls=urls;',
+    'function statusEl(){var el=document.getElementById("zone-vid-status");if(!el){el=document.createElement("div");el.id="zone-vid-status";document.body.appendChild(el);}return el;}',
+    'function setStatus(text){var el=statusEl();el.textContent=text||"";el.style.display=text?"block":"none";}',
+    'function isEnglish(){return document.body.classList.contains("lang-en");}',
+    'window.__VIDS=["video-cn","video-en"];',
+    'window.__openVid=function(i){',
+    'var id=i===1?"video-en":"video-cn";var v=document.getElementById("vid-player");if(!v)return;',
+    'document.body.classList.add("show-vid");',
+    'if(urls[id]){if(v.getAttribute("src")!==urls[id])v.setAttribute("src",urls[id]);v.currentTime=0;v.play().catch(function(){});return;}',
+    'if(pending===id)return;pending=id;v.pause();v.removeAttribute("src");v.load();',
+    'setStatus(isEnglish()?"Decrypting video securely…":"正在安全解密视频…");',
+    'window.parent.postMessage({source:"ning-zone-frame",type:"video-request",id:id},"*");',
+    '};',
+    'window.__closeVid=function(){var v=document.getElementById("vid-player");if(v)v.pause();document.body.classList.remove("show-vid");pending=null;setStatus("");};',
+    'window.addEventListener("message",function(event){',
+    'if(event.source!==window.parent)return;var msg=event.data||{};if(msg.source!=="ning-zone-parent")return;',
+    'if(msg.type==="video-data"){var id=msg.id;if(!id||!msg.buffer)return;urls[id]=URL.createObjectURL(new Blob([msg.buffer],{type:msg.mime||"video/mp4"}));',
+    'if(pending===id){pending=null;setStatus("");var v=document.getElementById("vid-player");if(v&&document.body.classList.contains("show-vid")){v.setAttribute("src",urls[id]);v.currentTime=0;v.play().catch(function(){});}}return;}',
+    'if(msg.type==="video-error"&&pending===msg.id){pending=null;setStatus(isEnglish()?"Unable to decrypt this video. Please try again.":"视频解密失败，请重试。");}',
+    '});',
+    '})();',
+    '</script>',
+  ].join('');
+
+  function prepareEmbeddedPage(source) {
+    let html = source;
+    const videoStart = html.indexOf('<script>window.__VIDS=');
+    if (videoStart !== -1) {
+      const videoEnd = html.indexOf('</script>', videoStart);
+      if (videoEnd !== -1) {
+        html = html.slice(0, videoStart) + VIDEO_BRIDGE_SCRIPT + html.slice(videoEnd + '</script>'.length);
+      }
+    }
+    html = html.replace(
+      "localStorage.getItem('sk-lang')",
+      "(function(){try{return localStorage.getItem('sk-lang')}catch(e){return null}})()"
+    );
+    html = html.replace(
+      "localStorage.setItem('sk-lang',l);",
+      "try{localStorage.setItem('sk-lang',l)}catch(e){}"
+    );
+    html = html.replace(
+      "history.replaceState(null,'','#'+(cur+1));",
+      "try{history.replaceState(null,'','#'+(cur+1))}catch(e){}"
+    );
+    if (html.includes('</head>')) html = html.replace('</head>', `${EMBED_STYLE}</head>`);
+    return html;
+  }
+
+  function postVideoError(id) {
+    try {
+      activeFrame?.contentWindow?.postMessage({ source: 'ning-zone-parent', type: 'video-error', id }, '*');
+    } catch {}
+  }
+
+  async function pushVideo(id) {
+    if (!activeKey || !bundle?.assets?.[id] || !activeFrame?.contentWindow) throw new Error('Video is not available.');
+    if (sentVideos.has(id)) return;
+    if (pendingVideoLoads.has(id)) return pendingVideoLoads.get(id);
+    const job = (async () => {
+      try {
+        const buffer = await decryptAsset(id, activeKey, bundle);
+        if (!activeFrame?.contentWindow || document.documentElement.dataset.zoneState !== 'unlocked') return;
+        activeFrame.contentWindow.postMessage(
+          { source: 'ning-zone-parent', type: 'video-data', id, mime: bundle.assets[id].mime, buffer },
+          '*',
+          [buffer]
+        );
+        sentVideos.add(id);
+      } catch (error) {
+        console.warn('zone: video decrypt', error);
+        postVideoError(id);
+      }
+    })();
+    pendingVideoLoads.set(id, job);
+    try {
+      await job;
+    } finally {
+      pendingVideoLoads.delete(id);
+    }
+  }
+
+  function handleFrameMessage(event) {
+    if (!activeFrame || event.source !== activeFrame.contentWindow) return;
+    const message = event.data || {};
+    if (message.source !== 'ning-zone-frame') return;
+    if (message.type === 'video-request' && (message.id === 'video-cn' || message.id === 'video-en')) {
+      pushVideo(message.id).catch(() => postVideoError(message.id));
+    }
+  }
+
+  function warmVideos() {
+    window.setTimeout(() => {
+      if (!activeKey || document.documentElement.dataset.zoneState !== 'unlocked') return;
+      pushVideo('video-cn')
+        .then(() => pushVideo('video-en'))
+        .catch(() => {});
+    }, 250);
+  }
+
+  function resetVideoState() {
+    activeFrame = null;
+    sentVideos.clear();
+    pendingVideoLoads.clear();
+  }
+
+  function clearSession() {
+    activeKey = null;
+    resetVideoState();
+    try {
+      window.sessionStorage.removeItem(STORAGE_KEY);
+    } catch {}
+  }
+
+  function showExperience(pageHtml) {
     if (!unlocked) return;
-    unlocked.innerHTML = payload[language];
+    resetVideoState();
+    unlocked.innerHTML = [
+      '<div class="zone-experience">',
+      '  <div class="zone-experience__bar">',
+      '    <div class="zone-experience__id"><span class="t-label">' + copy.zoneLabel + '</span><span class="zone-experience__title">' + copy.experienceTitle + '</span></div>',
+      '    <button class="zone-exit" type="button" data-zone-exit>' + copy.signOut + '</button>',
+      '  </div>',
+      '  <p class="zone-experience__hint">' + copy.mobileHint + '</p>',
+      '  <iframe class="zone-frame" data-zone-frame title="' + copy.frameTitle + '" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>',
+      '</div>',
+    ].join('');
+    activeFrame = unlocked.querySelector('[data-zone-frame]');
+    activeFrame.addEventListener('load', warmVideos, { once: true });
+    activeFrame.srcdoc = prepareEmbeddedPage(pageHtml);
     unlocked.hidden = false;
     if (gate) gate.hidden = true;
     form?.reset();
@@ -166,6 +359,14 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
+  async function unlockWithKey(key, currentBundle) {
+    const pageBuffer = await decryptAsset('page', key, currentBundle);
+    const pageHtml = decoder.decode(pageBuffer);
+    activeKey = key;
+    bundle = currentBundle;
+    showExperience(pageHtml);
+  }
+
   async function restoreSession() {
     if (!window.crypto?.subtle) return false;
     let stored;
@@ -179,14 +380,11 @@
       const rawKey = fromBase64Url(stored);
       if (rawKey.byteLength !== 32) throw new Error('Unexpected key length.');
       const key = await crypto.subtle.importKey('raw', rawKey, { name: 'AES-GCM' }, true, ['decrypt']);
-      const envelope = await loadEnvelope();
-      const payload = await decryptPayload(key, envelope);
-      showUnlocked(payload);
+      const currentBundle = loadBundle();
+      await unlockWithKey(key, currentBundle);
       return true;
     } catch {
-      try {
-        window.sessionStorage.removeItem(STORAGE_KEY);
-      } catch {}
+      clearSession();
       return false;
     }
   }
@@ -213,10 +411,10 @@
       return;
     }
 
-    setBusy(true);
-    let envelope;
+    setBusy(true, copy.verifying);
+    let currentBundle;
     try {
-      envelope = await loadEnvelope();
+      currentBundle = loadBundle();
     } catch {
       setBusy(false);
       setStatus(copy.unavailable);
@@ -224,17 +422,25 @@
     }
 
     try {
-      const salt = fromBase64Url(envelope.kdf.salt);
-      const key = await deriveKey(username, password, salt, envelope.kdf.iterations, true);
-      const payload = await decryptPayload(key, envelope);
+      const salt = fromBase64Url(currentBundle.kdf.salt);
+      const key = await deriveKey(username, password, salt, currentBundle.kdf.iterations, true);
+      if (submitLabel) submitLabel.textContent = copy.unlocking;
+      const pageBuffer = await decryptAsset('page', key, currentBundle);
+      const pageHtml = decoder.decode(pageBuffer);
       try {
         const rawKey = await crypto.subtle.exportKey('raw', key);
         window.sessionStorage.setItem(STORAGE_KEY, toBase64Url(rawKey));
       } catch {}
+      activeKey = key;
+      bundle = currentBundle;
       setBusy(false);
-      showUnlocked(payload);
-    } catch {
+      showExperience(pageHtml);
+    } catch (error) {
       setBusy(false);
+      if (error instanceof AssetLoadError) {
+        setStatus(copy.unavailable);
+        return;
+      }
       markInvalid(usernameField, true);
       markInvalid(passwordField, true);
       setStatus(copy.invalid);
@@ -258,6 +464,15 @@
   function clearFieldError(event) {
     markInvalid(event.currentTarget, false);
     if (status?.hidden === false) setStatus('');
+  }
+
+  function bindExperienceActions() {
+    unlocked?.addEventListener('click', event => {
+      const button = event.target.closest?.('[data-zone-exit]');
+      if (!button) return;
+      clearSession();
+      window.location.reload();
+    });
   }
 
   function initNavigation() {
@@ -291,6 +506,10 @@
 
   async function init() {
     initNavigation();
+    bindExperienceActions();
+    try {
+      window.sessionStorage.removeItem('ning-li-zone-key-v1');
+    } catch {}
     if (entryUsername && usernameField && !usernameField.value) usernameField.value = entryUsername;
     if (!form || !usernameField || !passwordField || !gate || !unlocked || !submit || !submitLabel) return;
     submit.dataset.label = submitLabel.textContent || '';
@@ -298,6 +517,7 @@
     usernameField.addEventListener('input', clearFieldError);
     passwordField.addEventListener('input', clearFieldError);
     bindPasswordToggle();
+    window.addEventListener('message', handleFrameMessage);
 
     if (!window.crypto?.subtle) {
       form.querySelectorAll('input, button').forEach(control => {
